@@ -1,6 +1,7 @@
 // Generates the static pages (shared head, header, footer). Edit here, then run: node scripts/build.mjs .
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { legalDocs, LEGAL_NAME, COMPANY_NO, EFFECTIVE } from './legal.mjs'
 
 const OUT = process.argv[2] || '.'
 const SITE = 'https://oryne.org'
@@ -26,7 +27,10 @@ const ORG = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
   name: 'Oryne',
-  legalName: COMPANY,
+  legalName: LEGAL_NAME,
+  identifier: { '@type': 'PropertyValue', propertyID: 'Kenya company number', value: COMPANY_NO },
+  address: { '@type': 'PostalAddress', addressCountry: 'KE' },
+  foundingDate: '2026-11-09',
   alternateName: ['Oryne Northbridge', 'Oryne Northbridge Network'],
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/assets/brand/oryne-logo-512.png`, width: 512, height: 512 },
@@ -135,8 +139,17 @@ const footer = `
         </div>
       </div>
       <div class="footer-legal">
-        <p>&copy; <span data-year>2026</span> ${COMPANY}. All rights reserved.</p>
-        <a href="/privacy">Privacy</a>
+        <p>&copy; <span data-year>2026</span> ${LEGAL_NAME}. Registered in Kenya, company no. ${COMPANY_NO}.</p>
+        <ul class="legal-links">
+          <li><a href="/terms-of-business">Terms of Business</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Website Terms</a></li>
+          <li><a href="/data-processing">Data Processing</a></li>
+          <li><a href="/service-levels">Service Levels</a></li>
+          <li><a href="/ethics">Ethics</a></li>
+          <li><a href="/responsible-ai">Responsible AI</a></li>
+          <li><a href="/legal">All legal</a></li>
+        </ul>
       </div>
     </div>
   </footer>
@@ -607,30 +620,6 @@ ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
     </section>
 `)
 
-/* ---------------- Privacy ---------------- */
-page('privacy.html', {
-  title: 'Privacy — Oryne',
-  description: `How ${COMPANY} handles information on oryne.org.`,
-  path: '/privacy',
-  crumb: 'Privacy',
-  priority: '0.3',
-}, '', `
-${pageHero('Privacy', `How ${COMPANY} (&ldquo;Oryne&rdquo;) handles information on this website.`)}
-    <section class="section tone-white" style="padding-top:0">
-      <div class="container prose">
-        <h2>This website</h2>
-        <p>oryne.org is an information site. It has no accounts, sets no tracking cookies and runs no analytics. Fonts are loaded from Google Fonts, which receives your IP address when the page loads.</p>
-        <h2>When you contact us</h2>
-        <p>If you email us, including through the quote form (which opens your own email app), we receive what you send: your name, contact details, company, budget and message. We use it only to reply and to follow up on your enquiry, and we do not sell it or share it for marketing.</p>
-        <h2>Our products</h2>
-        <p>Products such as Oryne Pay have their own privacy policies, which apply when you use them. See <a href="${PAY}/privacy">pay.oryne.org/privacy</a>.</p>
-        <h2>Your rights</h2>
-        <p>You can ask us what we hold about you, or ask us to correct or delete it, by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-        <p style="margin-top:2rem;font-size:.85rem">Last updated: 2 December 2026.</p>
-      </div>
-    </section>
-`)
-
 /* ---------------- 404 ---------------- */
 page('404.html', { title: 'Page not found — Oryne', description: 'This page does not exist.', path: '/404' }, '', `
 ${pageHero('We couldn&rsquo;t find that page.', 'Looking for the AI agent wallets? Oryne Pay now lives at pay.oryne.org.',
@@ -749,6 +738,8 @@ ${pageHero('Technology delivery for government and enterprise.', 'We respond to 
         <dl class="spec reveal" style="--d:100ms">
           <div><dt>Legal name</dt><dd>${COMPANY}</dd></div>
           <div><dt>Trading name</dt><dd>Oryne</dd></div>
+          <div><dt>Registration</dt><dd>Kenya, company no. ${COMPANY_NO}</dd></div>
+          <div><dt>Policies</dt><dd><a class="link" href="/ethics">Anti-bribery and ethics</a>, <a class="link" href="/data-processing">data processing</a>, <a class="link" href="/service-levels">service levels</a></dd></div>
           <div><dt>Bid contact</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
           <div><dt>We bid as</dt><dd>Prime contractor, subcontractor or consortium partner</dd></div>
           <div><dt>Documents</dt><dd>Provided on request with each bid</dd></div>
@@ -766,6 +757,55 @@ ${pageHero('Technology delivery for government and enterprise.', 'We respond to 
       </div>
     </section>
 ${closing('Have a tender we should see?')}
+`)
+
+/* ---------------- Legal ---------------- */
+const NL = '\n'
+const slug = (t) => t.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+for (const doc of legalDocs) {
+  page(doc.file, { title: doc.metaTitle, description: doc.description, path: doc.path, crumb: doc.short, priority: '0.4' }, '', `
+    <section class="page-hero tone-white" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/legal">Legal</a><span>/</span><span>${doc.short}</span></nav>
+        <h1 id="page-title" class="display mw-16">${doc.title}</h1>
+        <div class="hero-foot">
+          <p class="lede mw-prose" style="margin:0">${doc.summary}</p>
+          <p class="small" style="text-align:right">Effective ${EFFECTIVE}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tone-white" style="padding-top:0">
+      <div class="container cols">
+        <nav class="aside toc" aria-label="Contents">
+          <h2 class="small">Contents</h2>
+          <ol>
+${doc.sections.map(([h], n) => `            <li><a href="#${slug(h)}">${n + 1}. ${h}</a></li>`).join(NL)}
+          </ol>
+        </nav>
+        <article class="prose legal">
+          <p class="intro">${doc.intro}</p>
+${doc.sections.map(([h, body], n) => `          <section id="${slug(h)}"><h2>${n + 1}. ${h}</h2>${body}</section>`).join(NL)}
+          <p class="small mt-5">Questions about this document? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+        </article>
+      </div>
+    </section>
+`)
+}
+
+page('legal.html', {
+  title: 'Legal — Terms, Policies and Agreements | Oryne',
+  description: 'Oryne’s terms of business, privacy policy, website terms, data processing terms, service levels, anti-bribery and ethics policy and responsible AI policy.',
+  path: '/legal', crumb: 'Legal', priority: '0.5',
+}, '', `
+${pageHero('Legal', `The terms and policies that govern our work with clients, partners and visitors. ${LEGAL_NAME} is registered in Kenya, company no. ${COMPANY_NO}.`)}
+    <section class="section tone-white" style="padding-top:0">
+      <div class="container">
+        <ul class="index">
+${legalDocs.map((d) => `          <li><a href="${d.path}"><h3>${d.title}</h3><p>${d.summary}</p><span class="go" aria-hidden="true">&rarr;</span></a></li>`).join(NL)}
+        </ul>
+      </div>
+    </section>
 `)
 
 /* ---------------- Sitemap, robots, manifest ---------------- */

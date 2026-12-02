@@ -14,7 +14,6 @@
     { "source": "/product", "destination": "https://pay.oryne.org/product", "permanent": true },
     { "source": "/security", "destination": "https://pay.oryne.org/security", "permanent": true },
     { "source": "/status", "destination": "https://pay.oryne.org/status", "permanent": true },
-    { "source": "/vision", "destination": "https://pay.oryne.org/vision", "permanent": true },
-    { "source": "/terms", "destination": "https://pay.oryne.org/terms", "permanent": true }
+    { "source": "/vision", "destination": "https://pay.oryne.org/vision", "permanent": true }
   ]
 }
