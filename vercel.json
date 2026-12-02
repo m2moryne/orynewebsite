@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/app", "destination": "https://pay.oryne.org/app", "permanent": true },
+    { "source": "/app/:path*", "destination": "https://pay.oryne.org/app/:path*", "permanent": true },
+    { "source": "/login", "destination": "https://pay.oryne.org/login", "permanent": true },
+    { "source": "/developers", "destination": "https://pay.oryne.org/developers", "permanent": true },
+    { "source": "/docs", "destination": "https://pay.oryne.org/docs", "permanent": true },
+    { "source": "/docs/:path*", "destination": "https://pay.oryne.org/docs/:path*", "permanent": true },
+    { "source": "/how-it-works", "destination": "https://pay.oryne.org/how-it-works", "permanent": true },
+    { "source": "/pricing", "destination": "https://pay.oryne.org/pricing", "permanent": true },
+    { "source": "/product", "destination": "https://pay.oryne.org/product", "permanent": true },
+    { "source": "/security", "destination": "https://pay.oryne.org/security", "permanent": true },
+    { "source": "/status", "destination": "https://pay.oryne.org/status", "permanent": true },
+    { "source": "/vision", "destination": "https://pay.oryne.org/vision", "permanent": true },
+    { "source": "/terms", "destination": "https://pay.oryne.org/terms", "permanent": true }
+  ]
+}
