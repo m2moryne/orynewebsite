@@ -576,7 +576,7 @@ page('contact.html', {
 }, 'contact', `
 ${pageHero('Tell us about your project.', 'Share a few details and we will get back to you to set up a free discovery call. No commitment.')}
 
-    <section class="section tone-white" aria-labelledby="form-title" style="padding-top:0">
+    <section class="section tone-navy" aria-labelledby="form-title">
       <div class="container cols">
         <div class="aside">
           <h2 class="h3">What happens next</h2>
@@ -587,20 +587,24 @@ ${pageHero('Tell us about your project.', 'Share a few details and we will get b
           </ol>
           <p class="body mt-4">Or email <a class="link" href="mailto:${EMAIL}">${EMAIL}</a></p>
         </div>
-        <div class="rule-top">
+        <div class="form-card">
           <h2 id="form-title" class="h3">Request a free quote</h2>
-          <form id="contact-form" class="form mt-4">
+          <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+          <form id="contact-form" class="form mt-4" action="https://formspree.io/f/xeagywel" method="POST">
+            <input type="hidden" name="_subject" value="New quote request from oryne.org" />
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="two">
-              <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required /></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+              <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
             </div>
             <div class="two">
-              <div class="field"><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" /></div>
-              <div class="field"><label for="phone">Phone or WhatsApp (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+              <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
+              <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
             </div>
             <div class="two">
-              <div class="field"><label for="topic">What do you need?</label>
-                <select id="topic" name="topic">
+              <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
+                <select id="topic" name="topic" required>
+                  <option value="" selected disabled>Choose one</option>
 ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
                   <option>Consulting</option><option>Tender or RFP</option><option>Partnership</option><option>Something else</option>
                 </select>
@@ -611,9 +615,10 @@ ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
                 </select>
               </div>
             </div>
-            <div class="field"><label for="message">Project details</label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
+            <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
             <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
-            <p class="small">Sending opens your email app with your request addressed to ${EMAIL}.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
           </form>
         </div>
       </div>

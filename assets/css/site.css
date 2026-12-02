@@ -243,13 +243,6 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 640px) { .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
 .field { display: grid; gap: .5rem; }
 .field label { font-size: .8125rem; font-weight: 600; }
-.field input, .field select, .field textarea {
-  font: inherit; font-size: 1rem; color: var(--charcoal); background: transparent;
-  border: 0; border-bottom: 1px solid rgba(31, 31, 31, .35); border-radius: 0; padding: .7rem 0; width: 100%; transition: border-color .2s;
-}
-.field select { appearance: none; background: transparent; cursor: pointer; }
-.field textarea { min-height: 8rem; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
 .steps-list { border-top: 1px solid var(--strong-line); }
 .steps-list li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .steps-list h3 { font-size: 1rem; font-weight: 600; }
@@ -322,3 +315,62 @@ ul, ol { padding: 0; list-style: none; }
 .table th, .table td { text-align: left; padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table th { font-weight: 600; border-bottom-color: var(--strong-line); }
 .table td { color: var(--muted); }
+
+/* ---------- Quote form: a white card that stands out on navy ---------- */
+.form-card {
+  background: var(--white); color: var(--charcoal); padding: 2rem 1.5rem;
+  --muted: rgba(31, 31, 31, .64); --line: rgba(31, 31, 31, .14); --strong-line: var(--charcoal);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); border-top: 4px solid var(--orange);
+}
+@media (min-width: 768px) { .form-card { padding: 2.75rem; } }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 1rem; color: var(--charcoal); width: 100%;
+  background: #f5f5f7; border: 1px solid rgba(31, 31, 31, .16); border-radius: 0; padding: .85rem 1rem;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.field textarea { min-height: 9rem; resize: vertical; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(31, 31, 31, .35); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; background: var(--white); border-color: var(--orange); box-shadow: 0 0 0 3px rgba(252, 119, 31, .22);
+}
+.field input:user-invalid, .field select:user-invalid, .field textarea:user-invalid { border-color: #d92d20; }
+.req { color: #d92d20; font-weight: 700; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { font-size: .9rem; font-weight: 600; min-height: 1.2em; }
+.form-status.ok { color: #1f7a4d; }
+.form-status.err { color: #d92d20; }
+.form-done { padding: 1rem 0; }
+.form-done h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.form-done p { margin-top: .75rem; color: var(--muted); line-height: 1.6; }
+
+/* ---------- Motion: minimal, consistent, on scroll ---------- */
+/* 1. Headlines: each word rises out of a mask */
+.js .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.js .split .w > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+.js .split.is-visible .w > span { transform: none; }
+
+/* 2. Rules draw in from the left */
+.js .draw { position: relative; border-top-color: transparent !important; }
+.js .draw::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; z-index: 1;
+  background: var(--draw-color, var(--strong-line)); transform: scaleX(0); transform-origin: left center;
+  transition: transform 1.3s var(--ease);
+}
+.js .draw.is-visible::before { transform: scaleX(1); }
+.hero-foot { --draw-color: var(--line); }
+
+/* 3. Lists and columns arrive one after another */
+.js .stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease), background-color .35s var(--ease), padding .35s var(--ease), box-shadow .35s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
+.js .stagger.is-visible > * { opacity: 1; transform: none; }
+.js .stagger.is-done > * { transition-delay: 0s; }
+
+/* Depth on hover */
+.columns > * { transition: background-color .35s var(--ease); }
+@media (hover: hover) { .columns > *:hover { background: rgba(127, 127, 127, .06); } }
+.plan { transition: box-shadow .35s var(--ease); }
+.plan:hover { box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .45); position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .split .w > span, .js .stagger > * { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .js .draw::before { transform: none; transition: none; }
+}

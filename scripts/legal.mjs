@@ -98,7 +98,7 @@ export const legalDocs = [
     sections: [
       ['Who is responsible', `<p>${LEGAL_NAME} is the data controller for the personal data described in this policy. You can contact us about privacy at ${mail}, with &ldquo;Privacy&rdquo; in the subject line.</p>`],
       ['What we collect', `<ul>
-        <li><strong>Enquiries and quotes:</strong> your name, email, phone or WhatsApp number, company, job title, the service you are interested in, your budget range and anything you write to us.</li>
+        <li><strong>Enquiries and quotes</strong> (through our website form, by email or by phone)<strong>:</strong> your name, email, phone or WhatsApp number, company, job title, the service you are interested in, your budget range and anything you write to us.</li>
         <li><strong>Clients and suppliers:</strong> contact details of the people we work with, contract and billing details, tax identifiers where needed for invoices, and project communications.</li>
         <li><strong>Tenders and partnerships:</strong> contact details of procurement officers and partner staff, and information contained in tender documents.</li>
         <li><strong>Job applicants:</strong> your CV, qualifications, work history, references and interview notes.</li>
@@ -115,6 +115,7 @@ export const legalDocs = [
       ['Cookies and analytics', `<p>oryne.org does not use advertising or tracking cookies and does not run analytics. Fonts are loaded from Google Fonts, which receives your IP address so it can deliver them. If we add analytics or cookies in future, we will update this policy and ask for consent where the law requires.</p>`],
       ['Who we share it with', `<p>We do not sell personal data. We share it only with:</p><ul>
         <li>service providers that help us run our business, such as email, hosting, cloud storage, accounting and communication tools, under contracts that require them to protect it;</li>
+        <li>Formspree, which receives the quote and contact requests you submit through forms on this website and forwards them to us;</li>
         <li>subcontractors and consortium partners working on a specific engagement or tender, where they need it;</li>
         <li>professional advisers such as lawyers, auditors and accountants;</li>
         <li>authorities, regulators or courts where the law requires it, or to protect our rights.</li></ul>`],
