@@ -374,3 +374,8 @@ ul, ol { padding: 0; list-style: none; }
   .js .split .w > span, .js .stagger > * { transform: none !important; opacity: 1 !important; transition: none !important; }
   .js .draw::before { transform: none; transition: none; }
 }
+
+/* Partner quote */
+.quote { margin: 2.5rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--orange); max-width: 38rem; }
+.quote p { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; letter-spacing: -0.01em; font-weight: 500; }
+.quote footer { margin-top: 1rem; font-size: .875rem; color: var(--muted); }

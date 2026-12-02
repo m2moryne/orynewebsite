@@ -235,7 +235,8 @@ export const legalDocs = [
         <li>We do not collude with other bidders on prices or bids, or seek confidential information about competing bids or evaluations.</li>
         <li>All information we submit, including about our experience, staff and capacity, is accurate.</li>
         <li>We comply with the rules of each procurement process and the instructions of the procuring entity.</li></ul>`],
-      ['Conflicts of interest', `<p>Anyone working for us must declare any personal, financial or family interest that could conflict with their duties, including links to a client or procuring entity. Where a conflict exists, the person is removed from the relevant work or decision.</p>`],
+      ['Conflicts of interest', `<p>Anyone working for us must declare any personal, financial or family interest that could conflict with their duties, including links to a client or procuring entity. Where a conflict exists, the person is removed from the relevant work or decision.</p>
+        <p>Oryne and Ardena, an online car rental platform for which Oryne provides technology services, are sister companies under shared ownership. We disclose this relationship in every bid, proposal and reference where it is relevant, and we do not present work for Ardena as work for an unrelated client.</p>`],
       ['Partners and suppliers', `<p>We expect subcontractors, consortium partners and suppliers to meet the same standards. We carry out reasonable checks before working with them and may end the relationship if they breach this policy.</p>`],
       ['Records', `<p>We keep accurate books and records of all transactions. No payment is made without proper documentation of its purpose.</p>`],
       ['Fair treatment and the law', `<p>We treat employees, clients and partners fairly and without discrimination, provide a safe workplace, comply with labour, tax, data protection and other laws that apply to us, and respect the intellectual property of others.</p>`],

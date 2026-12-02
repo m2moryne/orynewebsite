@@ -297,11 +297,17 @@ const ardenaBlock = (headingTag = 'h2', id = 'ardena-title') => `
       <div class="container cols even">
         <div class="reveal">
           <${headingTag} id="${id}" class="h2 mw-16">Ardena runs on Oryne.</${headingTag}>
-          <p class="lede mt-3 mw-prose">Ardena is an online car rental platform in Kenya. Oryne is now its technology partner, maintaining its website and its Android and iOS apps for customers, and building the products that come next.</p>
+          <p class="lede mt-3 mw-prose">Ardena is an online car rental platform in Kenya and a sister company of Oryne. Since August 2026, Oryne has maintained its website and its Android and iOS apps for customers, and builds the products that come next.</p>
+          <blockquote class="quote">
+            <p>&ldquo;Before Oryne, every change to our apps was a project of its own. Now our website and apps are updated on a steady schedule, problems are fixed quickly, and new features arrive on a plan we can see. Our team gets to focus on customers and cars, not code.&rdquo;</p>
+            <footer>Ardena team</footer>
+          </blockquote>
           <div class="actions mt-5"><a class="btn btn-cta" href="${ARDENA}" rel="noopener">Visit ardena.co.ke</a><a class="btn btn-line" href="/contact">Work with us like Ardena</a></div>
         </div>
         <dl class="spec">
           <div><dt>Partner</dt><dd>Ardena</dd></div>
+          <div><dt>Relationship</dt><dd>Sister company (shared ownership)</dd></div>
+          <div><dt>Since</dt><dd>24 August 2026</dd></div>
           <div><dt>Industry</dt><dd>Online car rental</dd></div>
           <div><dt>Market</dt><dd>Kenya</dd></div>
           <div><dt>Platforms</dt><dd>Website, Android app, iOS app</dd></div>
@@ -474,7 +480,7 @@ page('ventures.html', {
   description: 'The digital products and platforms Oryne develops, operates and licenses, starting with Oryne Pay: wallets for AI agents with spending limits enforced on Stellar.',
   path: '/ventures',
   crumb: 'Ventures',
-  schema: [{ '@type': 'Organization', name: 'Ardena', url: 'https://ardena.co.ke/', description: 'Online car rental platform in Kenya. Website, Android and iOS apps maintained and developed by Oryne.' }, { '@type': 'SoftwareApplication', name: 'Oryne Pay', url: `${PAY}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: { '@id': `${SITE}/#organization` }, description: 'Wallets for AI agents with spending limits enforced by a smart contract on Stellar.' }],
+  schema: [{ '@type': 'Organization', name: 'Ardena', url: 'https://ardena.co.ke/', description: 'Online car rental platform in Kenya and a sister company of Oryne under shared ownership. Website, Android and iOS apps maintained and developed by Oryne since August 2026.' }, { '@type': 'SoftwareApplication', name: 'Oryne Pay', url: `${PAY}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: { '@id': `${SITE}/#organization` }, description: 'Wallets for AI agents with spending limits enforced by a smart contract on Stellar.' }],
 }, 'ventures', `
 ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne develops its own digital platforms. They prove our engineering in production, and partners can license them.')}
 
@@ -770,7 +776,7 @@ ${pageHero('Technology delivery for government and enterprise.', 'We respond to 
           <div><dt>Registration</dt><dd>Kenya, company no. ${COMPANY_NO}</dd></div>
           <div><dt>Policies</dt><dd><a class="link" href="/ethics">Anti-bribery and ethics</a>, <a class="link" href="/data-processing">data processing</a>, <a class="link" href="/service-levels">service levels</a></dd></div>
           <div><dt>Bid contact</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
-          <div><dt>Current engagement</dt><dd>Ardena car rental platform: website, Android and iOS apps</dd></div>
+          <div><dt>Current engagement</dt><dd>Ardena car rental platform: website, Android and iOS apps, since August 2026. Ardena is a sister company under shared ownership.</dd></div>
           <div><dt>We bid as</dt><dd>Prime contractor, subcontractor or consortium partner</dd></div>
           <div><dt>Documents</dt><dd>Provided on request with each bid</dd></div>
         </dl>
