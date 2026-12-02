@@ -10,52 +10,86 @@ const EMAIL = 'info@oryne.org'
 
 const nav = [
   { href: '/what-we-do', label: 'Services', key: 'services' },
+  { href: '/consulting', label: 'Consulting', key: 'consulting' },
+  { href: '/tenders', label: 'Tenders', key: 'tenders' },
   { href: '/ventures', label: 'Ventures', key: 'ventures' },
   { href: '/about', label: 'About', key: 'about' },
   { href: '/contact', label: 'Contact', key: 'contact' },
 ]
 
 /* ---------------- Shared chrome ---------------- */
-const head = ({ title, description, path }) => `<!doctype html>
+const esc = (t) => t.replace(/&(?![a-z#0-9]+;)/g, '&amp;').replace(/"/g, '&quot;')
+const plain = (t) => t.replace(/&rsquo;/g, '’').replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '')
+
+/** Who Oryne is, on every page. Pages add their own WebPage, breadcrumb and extras. */
+const ORG = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: 'Oryne',
+  legalName: COMPANY,
+  alternateName: ['Oryne Northbridge', 'Oryne Northbridge Network'],
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/assets/brand/oryne-logo-512.png`, width: 512, height: 512 },
+  email: EMAIL,
+  description: 'Technology company providing software development, artificial intelligence solutions, digital commerce infrastructure, business automation, merchant services, payment integration and technology consultancy.',
+  sameAs: ['https://x.com/oryneorg', 'https://github.com/m2moryne/Oryne'],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, availableLanguage: ['English'] }],
+  knowsAbout: ['Software development', 'Web development', 'Mobile app development', 'Artificial intelligence', 'AI agents', 'E-commerce', 'Business automation', 'Payment integration', 'Mobile money', 'Merchant services', 'Stellar blockchain', 'Technology consulting', 'Systems integration', 'Digital transformation'],
+  subOrganization: { '@type': 'Organization', name: 'Oryne Pay', url: `${PAY}/` },
+}
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Oryne', url: `${SITE}/`, publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en' }
+
+const head = ({ title, description, path, crumb, schema = [] }) => {
+  const url = `${SITE}${path === '/' ? '/' : path}`
+  const graph = [ORG, WEBSITE, {
+    '@type': 'WebPage', '@id': `${url}#webpage`, url, name: plain(title), description: plain(description),
+    isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#organization` }, inLanguage: 'en',
+  }]
+  if (crumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: crumb, item: url },
+  ] })
+  graph.push(...schema)
+  return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
-  <meta name="description" content="${description}" />
-  <link rel="canonical" href="${SITE}${path}" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${url}" />
+  <meta name="robots" content="${path === '/404' ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />
+  <meta name="author" content="${COMPANY}" />
+  <meta name="theme-color" content="#3b2352" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oryne" />
-  <meta property="og:title" content="${title}" />
-  <meta property="og:description" content="${description}" />
-  <meta property="og:url" content="${SITE}${path}" />
-  <meta property="og:image" content="${SITE}/assets/brand/oryne-logo-512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:image" content="${SITE}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Oryne: software, AI and payment systems" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oryneorg" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${SITE}/og-image.png" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css" />
-${path === '/' ? `  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "${SITE}/#organization",
-    "name": "Oryne",
-    "legalName": "${COMPANY}",
-    "url": "${SITE}/",
-    "logo": "${SITE}/assets/brand/oryne-logo-512.png",
-    "email": "${EMAIL}",
-    "sameAs": ["https://x.com/oryneorg", "https://github.com/m2moryne/Oryne"],
-    "description": "Oryne builds and runs software, AI, e-commerce, business automation and payment systems for businesses."
-  }
+  <script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/^/gm, '  ')}
   </script>
-` : ''}</head>`
+</head>`
+}
 
 const header = (active) => `
 <body class="tone-white">
@@ -66,11 +100,11 @@ const header = (active) => `
       <nav class="nav-links" aria-label="Primary">
 ${nav.map((l) => `        <a href="${l.href}"${l.key === active ? ' aria-current="page"' : ''}>${l.label}</a>`).join('\n')}
       </nav>
-      <a class="btn btn-dark btn-sm nav-cta" href="/contact">Get a quote</a>
+      <a class="btn btn-cta btn-sm nav-cta" href="/contact">Get a quote</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="i-open">Menu</span><span class="i-close">Close</span></button>
     </div>
   </header>
-  <div id="mobile-menu" class="mobile-menu tone-ink">
+  <div id="mobile-menu" class="mobile-menu tone-navy">
     <nav aria-label="Mobile">
       <ul>
         <li><a href="/"${active === 'home' ? ' aria-current="page"' : ''}>Home</a></li>
@@ -78,7 +112,7 @@ ${nav.map((l) => `        <li><a href="${l.href}"${l.key === active ? ' aria-cur
       </ul>
     </nav>
     <div class="actions">
-      <a class="btn btn-light" href="/contact">Get a quote</a>
+      <a class="btn btn-cta" href="/contact">Get a quote</a>
       <a class="btn btn-line" href="mailto:${EMAIL}">${EMAIL}</a>
     </div>
   </div>
@@ -94,7 +128,7 @@ const footer = `
           <p>Oryne is the trading name of ${COMPANY}. Software, AI, commerce and payment systems for businesses.</p>
         </div>
         <div class="footer-cols">
-          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
+          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/tenders">Tenders &amp; procurement</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
           <div><h2>Ventures</h2><ul><li><a href="${PAY}">Oryne Pay</a></li><li><a href="${PAY}/docs">Oryne Pay docs</a></li></ul></div>
           <div><h2>Open source</h2><ul><li><a href="https://github.com/m2moryne/Oryne">GitHub</a></li><li><a href="https://www.npmjs.com/org/oryne">npm</a></li><li><a href="https://pypi.org/project/oryne/">PyPI</a></li></ul></div>
           <div><h2>Connect</h2><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="https://x.com/oryneorg">X</a></li></ul></div>
@@ -111,7 +145,11 @@ const footer = `
 </html>
 `
 
-const page = (file, meta, active, body) => writeFileSync(join(OUT, file), head(meta) + header(active) + body + footer)
+const sitemap = []
+const page = (file, meta, active, body) => {
+  if (meta.path !== '/404') sitemap.push({ path: meta.path, priority: meta.priority ?? '0.7' })
+  writeFileSync(join(OUT, file), head(meta) + header(active) + body + footer)
+}
 
 /* ---------------- Content ---------------- */
 const services = [
@@ -183,7 +221,7 @@ const plans = `
             <h3>Dedicated team</h3>
             <p>For ongoing product work: developers working on your roadmap every month.</p>
             <ul><li>Developers, designer and lead</li><li>Monthly plan, adjust as you grow</li><li>Weekly progress updates</li><li>Scale up or down with notice</li></ul>
-            <a class="btn btn-light" href="/contact">Talk to us</a>
+            <a class="btn btn-cta" href="/contact">Talk to us</a>
           </article>
           <article class="plan">
             <h3>Support retainer</h3>
@@ -207,11 +245,11 @@ ${faqItems.map(([q, a]) => `          <details><summary>${q}</summary><p>${a}</p
         </div>`
 
 const closing = (title) => `
-    <section class="closing tone-ink" aria-labelledby="closing-title">
+    <section class="closing tone-navy" aria-labelledby="closing-title">
       <div class="container">
         <h2 id="closing-title" class="display mw-16 reveal">${title}</h2>
         <div class="reveal"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></div>
-        <div class="actions mt-5 reveal"><a class="btn btn-light" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
+        <div class="actions mt-5 reveal"><a class="btn btn-cta" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
       </div>
     </section>`
 
@@ -232,18 +270,29 @@ const marquee = () => {
     <div class="marquee" aria-hidden="true"><div class="marquee-track">${items}${items}</div></div>`
 }
 
+const catalog = {
+  '@type': 'OfferCatalog', '@id': `${SITE}/#services`, name: 'Oryne services',
+  itemListElement: services.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.t, description: x.d, url: `${SITE}/what-we-do#${x.id}` } })),
+}
+const faqSchema = {
+  '@type': 'FAQPage', '@id': `${SITE}/#faq`,
+  mainEntity: faqItems.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+}
+
 /* ---------------- Home ---------------- */
 page('index.html', {
-  title: 'Oryne — Software, AI and payment systems for your business',
-  description: `${COMPANY} builds websites, apps, AI solutions, e-commerce, business automation and payment integrations. Get a free quote.`,
+  title: 'Oryne — Software Development, AI & Payment Integration Company',
+  description: 'Oryne builds websites, web and mobile apps, AI solutions, e-commerce platforms, business automation and payment integrations for businesses, government and enterprise. Free consultation and fixed quotes.',
   path: '/',
+  priority: '1.0',
+  schema: [catalog, faqSchema],
 }, 'home', `
     <section class="hero tone-white" aria-labelledby="hero-title">
       <div class="container">
         <h1 id="hero-title" class="display mw-16">We build the software your business runs on.</h1>
         <div class="hero-foot">
           <p class="lede mw-prose" style="margin:0">Websites, apps, AI assistants, online stores, automations and payment integrations. Designed, built and supported by one team, with a fixed quote before we start.</p>
-          <div class="actions"><a class="btn btn-dark" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
+          <div class="actions"><a class="btn btn-cta" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
         </div>
       </div>
 ${marquee()}
@@ -273,7 +322,7 @@ ${marquee()}
       </div>
     </section>
 
-    <section class="section tone-ink" aria-labelledby="process-title">
+    <section class="section tone-navy" aria-labelledby="process-title">
       <div class="container">
         <div class="cols even mb-6">
           <h2 id="process-title" class="h2 mw-12">How a project works.</h2>
@@ -284,13 +333,27 @@ ${marquee()}
       </div>
     </section>
 
-    <section class="section tone-white" aria-labelledby="venture-title">
+    <section class="section tone-white" aria-labelledby="sectors-title">
+      <div class="container cols">
+        <div class="aside">
+          <h2 id="sectors-title" class="h2">Beyond projects</h2>
+          <p class="body mt-3 mw-prose">The same team advises leadership teams and bids for public and enterprise technology contracts.</p>
+        </div>
+        <ul class="index reveal">
+          <li><a href="/consulting"><h3>Consulting</h3><p>Strategy, architecture, AI readiness and fractional CTO support.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/tenders"><h3>Tenders and procurement</h3><p>Government, NGO and enterprise technology tenders and RFPs.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/ventures"><h3>Ventures</h3><p>Platforms we build and run ourselves, available to license.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tone-white" aria-labelledby="venture-title" style="padding-top:0">
       <div class="container cols even">
         <div class="reveal">
           <span class="status">Our own product</span>
           <h2 id="venture-title" class="h2 mt-3 mw-16">Oryne Pay: wallets for AI agents.</h2>
           <p class="lede mt-3 mw-prose">Oryne Pay gives AI agents wallets with spending limits they cannot break, enforced by a smart contract on Stellar. The same engineering goes into every client project.</p>
-          <div class="actions mt-5"><a class="btn btn-dark" href="${PAY}">Visit pay.oryne.org</a><a class="btn btn-line" href="/ventures">Our ventures</a></div>
+          <div class="actions mt-5"><a class="btn btn-cta" href="${PAY}">Visit pay.oryne.org</a><a class="btn btn-line" href="/ventures">Our ventures</a></div>
         </div>
         <dl class="spec reveal" style="--d:100ms">
           <div><dt>What it is</dt><dd>Wallets for AI agents</dd></div>
@@ -327,12 +390,15 @@ ${closing('Have a project in mind?')}
 
 /* ---------------- Services ---------------- */
 page('what-we-do.html', {
-  title: 'Services — Oryne',
-  description: 'Software development, AI solutions, e-commerce, business automation, payment integration, merchant services, technology consultancy and product licensing.',
+  title: 'Services — Software Development, AI, E-commerce & Payment Integration | Oryne',
+  description: 'Software development, AI solutions, e-commerce, business automation, payment integration, merchant services, technology consultancy and product licensing, delivered by one senior team with fixed quotes.',
   path: '/what-we-do',
+  crumb: 'Services',
+  priority: '0.9',
+  schema: services.map((x) => ({ '@type': 'Service', '@id': `${SITE}/what-we-do#${x.id}`, name: x.t, description: x.long, serviceType: x.t, provider: { '@id': `${SITE}/#organization` }, areaServed: 'Worldwide', url: `${SITE}/what-we-do#${x.id}` })),
 }, 'services', `
 ${pageHero('Services built around how your business makes money.', 'Websites, apps, AI, commerce, automation and payments. One senior team, fixed quotes and support after launch.',
-  `<a class="btn btn-dark" href="/contact">Get a free quote</a><a class="btn btn-line" href="#plans">Ways to work with us</a>`)}
+  `<a class="btn btn-cta" href="/contact">Get a free quote</a><a class="btn btn-line" href="#plans">Ways to work with us</a>`)}
 
     <section class="section tone-white" aria-label="Services" style="padding-top:0">
       <div class="container">
@@ -346,7 +412,7 @@ ${services.map((s) => `        <article id="${s.id}" class="detail reveal">
       </div>
     </section>
 
-    <section class="section tone-ink" aria-labelledby="process-title">
+    <section class="section tone-navy" aria-labelledby="process-title">
       <div class="container">
         <div class="cols even mb-6">
           <h2 id="process-title" class="h2 mw-12">From first call to launch.</h2>
@@ -371,9 +437,11 @@ ${closing('Not sure what you need? Ask us.')}
 
 /* ---------------- Ventures ---------------- */
 page('ventures.html', {
-  title: 'Ventures — Oryne',
-  description: 'The digital products and platforms Oryne develops, operates and licenses, starting with Oryne Pay: wallets for AI agents on Stellar.',
+  title: 'Ventures — Platforms built and run by Oryne, including Oryne Pay',
+  description: 'The digital products and platforms Oryne develops, operates and licenses, starting with Oryne Pay: wallets for AI agents with spending limits enforced on Stellar.',
   path: '/ventures',
+  crumb: 'Ventures',
+  schema: [{ '@type': 'SoftwareApplication', name: 'Oryne Pay', url: `${PAY}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: { '@id': `${SITE}/#organization` }, description: 'Wallets for AI agents with spending limits enforced by a smart contract on Stellar.' }],
 }, 'ventures', `
 ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne develops its own digital platforms. They prove our engineering in production, and partners can license them.')}
 
@@ -384,7 +452,7 @@ ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne 
             <span class="status">Live on testnet</span>
             <h2 id="pay-title" class="h2 mt-3">Oryne Pay</h2>
             <p class="lede mt-3">The mandate layer for AI agent payments. Give an agent a wallet it can spend from, with a budget, a cap per payment, approved services, an expiry and ask-first approvals, all enforced by a Soroban smart contract on Stellar.</p>
-            <div class="actions mt-5"><a class="btn btn-dark" href="${PAY}">Visit pay.oryne.org</a><a class="btn btn-line" href="https://github.com/m2moryne/Oryne">GitHub</a></div>
+            <div class="actions mt-5"><a class="btn btn-cta" href="${PAY}">Visit pay.oryne.org</a><a class="btn btn-line" href="https://github.com/m2moryne/Oryne">GitHub</a></div>
           </div>
           <div>
             <dl class="spec">
@@ -415,7 +483,7 @@ ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne 
         <div class="reveal">
           <h2 id="next-title" class="h2 mw-16">More platforms on the way.</h2>
           <p class="lede mt-3 mw-prose">We are developing new products in commerce, merchant tooling and automation. If you know a market and need the technology to serve it, let us build it together.</p>
-          <div class="actions mt-5"><a class="btn btn-dark" href="/contact">Partner with us</a></div>
+          <div class="actions mt-5"><a class="btn btn-cta" href="/contact">Partner with us</a></div>
         </div>
         <ul class="index reveal" style="--d:100ms">
           <li><div class="row"><h3>License</h3><p>Use an existing Oryne platform.</p></div></li>
@@ -430,9 +498,11 @@ ${closing('Want to license or partner?')}
 
 /* ---------------- About ---------------- */
 page('about.html', {
-  title: 'About — Oryne',
-  description: `Oryne is the trading name of ${COMPANY}, a technology company that develops, operates and licenses digital platforms.`,
+  title: 'About Oryne — Oryne Northbridge Network Limited',
+  description: `Oryne is the trading name of ${COMPANY}, a technology company that develops, operates and licenses digital platforms and delivers software, AI, payments and consultancy.`,
   path: '/about',
+  crumb: 'About',
+  schema: [{ '@type': 'AboutPage', '@id': `${SITE}/about#about`, url: `${SITE}/about`, about: { '@id': `${SITE}/#organization` } }],
 }, 'about', `
 ${pageHero('A technology company that stands behind its work.', `Oryne is the trading name of ${COMPANY}. We build software for clients and run digital platforms of our own.`)}
 
@@ -468,7 +538,7 @@ ${pageHero('A technology company that stands behind its work.', `Oryne is the tr
       </div>
     </section>
 
-    <section class="section tone-ink" aria-labelledby="facts-title">
+    <section class="section tone-navy" aria-labelledby="facts-title">
       <div class="container">
         <h2 id="facts-title" class="sr-only">At a glance</h2>
         <div class="facts reveal">
@@ -484,9 +554,12 @@ ${closing('Let&rsquo;s work together.')}
 
 /* ---------------- Contact ---------------- */
 page('contact.html', {
-  title: 'Contact — Get a free quote — Oryne',
-  description: 'Tell Oryne about your project and get a free discovery call and fixed-price proposal.',
+  title: 'Contact Oryne — Request a Free Quote or Consultation',
+  description: 'Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal.',
   path: '/contact',
+  crumb: 'Contact',
+  priority: '0.8',
+  schema: [{ '@type': 'ContactPage', '@id': `${SITE}/contact#contact`, url: `${SITE}/contact`, about: { '@id': `${SITE}/#organization` } }],
 }, 'contact', `
 ${pageHero('Tell us about your project.', 'Share a few details and we will get back to you to set up a free discovery call. No commitment.')}
 
@@ -516,7 +589,7 @@ ${pageHero('Tell us about your project.', 'Share a few details and we will get b
               <div class="field"><label for="topic">What do you need?</label>
                 <select id="topic" name="topic">
 ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
-                  <option>Partnership</option><option>Something else</option>
+                  <option>Consulting</option><option>Tender or RFP</option><option>Partnership</option><option>Something else</option>
                 </select>
               </div>
               <div class="field"><label for="budget">Estimated budget</label>
@@ -526,7 +599,7 @@ ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
               </div>
             </div>
             <div class="field"><label for="message">Project details</label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
-            <div class="actions mt-2"><button class="btn btn-dark" type="submit">Send request</button></div>
+            <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
             <p class="small">Sending opens your email app with your request addressed to ${EMAIL}.</p>
           </form>
         </div>
@@ -539,6 +612,8 @@ page('privacy.html', {
   title: 'Privacy — Oryne',
   description: `How ${COMPANY} handles information on oryne.org.`,
   path: '/privacy',
+  crumb: 'Privacy',
+  priority: '0.3',
 }, '', `
 ${pageHero('Privacy', `How ${COMPANY} (&ldquo;Oryne&rdquo;) handles information on this website.`)}
     <section class="section tone-white" style="padding-top:0">
@@ -559,7 +634,156 @@ ${pageHero('Privacy', `How ${COMPANY} (&ldquo;Oryne&rdquo;) handles information 
 /* ---------------- 404 ---------------- */
 page('404.html', { title: 'Page not found — Oryne', description: 'This page does not exist.', path: '/404' }, '', `
 ${pageHero('We couldn&rsquo;t find that page.', 'Looking for the AI agent wallets? Oryne Pay now lives at pay.oryne.org.',
-  `<a class="btn btn-dark" href="/">Back home</a><a class="btn btn-line" href="${PAY}">Go to Oryne Pay</a>`)}
+  `<a class="btn btn-cta" href="/">Back home</a><a class="btn btn-line" href="${PAY}">Go to Oryne Pay</a>`)}
 `)
+
+/* ---------------- Consulting ---------------- */
+const consult = [
+  ['Digital strategy and roadmaps', 'Where technology can grow revenue or cut cost in your business, and a costed, phased plan to get there.'],
+  ['AI readiness and adoption', 'Which processes AI can safely take on, what data you need, the risks, and a pilot to prove the value.'],
+  ['Payments and fintech advisory', 'Choosing gateways and rails, designing payment flows, reconciliation and settlement, and working with banks and providers.'],
+  ['Architecture and security review', 'An independent review of your systems and code, with a prioritised list of what to fix and why.'],
+  ['Technical due diligence', 'For investors and acquirers: an honest assessment of a product, its code, its team and its risks.'],
+  ['Fractional CTO', 'Senior technical leadership a few days a month: hiring, vendors, architecture and delivery oversight.'],
+  ['Procurement and specification support', 'Writing technical specifications and RFPs, evaluating vendor bids and overseeing delivery on your behalf.'],
+  ['Digital transformation', 'Moving paper and spreadsheet processes onto reliable systems, with training and change support for your staff.'],
+]
+page('consulting.html', {
+  title: 'Technology Consulting — Strategy, AI, Payments & Fractional CTO | Oryne',
+  description: 'Independent technology consulting from Oryne: digital strategy, AI readiness, payments and fintech advisory, architecture and security reviews, due diligence, procurement support and fractional CTO services.',
+  path: '/consulting',
+  crumb: 'Consulting',
+  priority: '0.9',
+  schema: [{ '@type': 'Service', '@id': `${SITE}/consulting#service`, name: 'Technology consulting', serviceType: 'Technology consulting', provider: { '@id': `${SITE}/#organization` }, areaServed: 'Worldwide',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Consulting services', itemListElement: consult.map(([t, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t, description: d } })) } }],
+}, 'consulting', `
+${pageHero('Technology advice from people who build.', 'Independent consulting for leadership teams, investors and public bodies. We build and run software ourselves, so our advice is practical, costed and deliverable.',
+  `<a class="btn btn-cta" href="/contact">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a>`)}
+
+    <section class="section tone-white" aria-labelledby="areas-title" style="padding-top:0">
+      <div class="container cols">
+        <div class="aside"><h2 id="areas-title" class="h2">What we advise on</h2></div>
+        <ul class="index reveal">
+${consult.map(([t, d]) => `          <li><div class="row"><h3>${t}</h3><p>${d}</p></div></li>`).join('\n')}
+        </ul>
+      </div>
+    </section>
+
+    <section id="engagements" class="section tone-plum" aria-labelledby="eng-title">
+      <div class="container">
+        <div class="cols even mb-6">
+          <h2 id="eng-title" class="h2 mw-12">How we engage.</h2>
+          <p class="lede mw-prose" style="align-self:end">Start small with an assessment, then keep us on only if it is useful.</p>
+        </div>
+        <div class="plans reveal">
+          <article class="plan"><h3>Assessment</h3><p>A fixed-scope review of one question: a system, a decision or a plan.</p><ul><li>Interviews and review</li><li>Written findings and recommendations</li><li>Presentation to your team</li><li>Fixed fee agreed upfront</li></ul><a class="btn btn-line" href="/contact">Request an assessment</a></article>
+          <article class="plan featured"><span class="tag">For leadership teams</span><h3>Advisory retainer</h3><p>Ongoing access to senior technical advice as decisions come up.</p><ul><li>Regular strategy sessions</li><li>Vendor and hiring support</li><li>Review of plans and proposals</li><li>Monthly fee, cancel with notice</li></ul><a class="btn btn-cta" href="/contact">Discuss a retainer</a></article>
+          <article class="plan"><h3>Fractional CTO</h3><p>A part-time technology lead embedded in your organisation.</p><ul><li>Owns the technical roadmap</li><li>Leads developers and vendors</li><li>Reports to founders or the board</li><li>Set days each month</li></ul><a class="btn btn-line" href="/contact">Talk to us</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tone-white" aria-labelledby="who-title">
+      <div class="container">
+        <h2 id="who-title" class="h2 mb-6">Who we advise.</h2>
+        <div class="columns four reveal">
+          <div><h3>Founders and SMEs</h3><p>Deciding what to build, what to buy and how much to spend.</p></div>
+          <div><h3>Enterprises</h3><p>Modernising systems, adding AI and integrating payments.</p></div>
+          <div><h3>Investors</h3><p>Technical due diligence before investing or acquiring.</p></div>
+          <div><h3>Public sector and NGOs</h3><p>Specifications, procurement and delivery oversight.</p></div>
+        </div>
+      </div>
+    </section>
+${closing('Book a consultation.')}
+`)
+
+/* ---------------- Tenders ---------------- */
+page('tenders.html', {
+  title: 'Tenders & Procurement — Government and Enterprise Technology Contracts | Oryne',
+  description: 'Oryne bids for government, NGO and enterprise technology tenders: software development, systems integration, digital platforms, payment integration, AI, ICT consultancy and support and maintenance.',
+  path: '/tenders',
+  crumb: 'Tenders',
+  priority: '0.9',
+  schema: [{ '@type': 'Service', '@id': `${SITE}/tenders#service`, name: 'Technology delivery for government and enterprise', serviceType: 'Software development and systems integration', provider: { '@id': `${SITE}/#organization` }, audience: { '@type': 'Audience', audienceType: 'Government, NGOs and enterprises' } }],
+}, 'tenders', `
+${pageHero('Technology delivery for government and enterprise.', 'We respond to tenders, RFPs and expressions of interest for software, digital platforms, payments, AI and ICT consultancy, and we deliver them with the governance public and enterprise buyers expect.',
+  `<a class="btn btn-cta" href="/contact">Send us a tender</a><a class="btn btn-line" href="mailto:${EMAIL}?subject=Tender%20invitation">Email the bid team</a>`)}
+
+    <section class="section tone-white" aria-labelledby="scope-title" style="padding-top:0">
+      <div class="container cols">
+        <div class="aside"><h2 id="scope-title" class="h2">What we bid for</h2><p class="body mt-3 mw-prose">Open tenders, restricted tenders, RFPs, RFQs and expressions of interest.</p></div>
+        <ul class="index reveal">
+          <li><div class="row"><h3>Custom software and portals</h3><p>Citizen and customer portals, management information systems and internal applications.</p></div></li>
+          <li><div class="row"><h3>Websites and digital platforms</h3><p>Accessible, secure websites and platforms with content management and hosting.</p></div></li>
+          <li><div class="row"><h3>Systems integration</h3><p>Connecting existing systems, databases and third-party services through reliable APIs.</p></div></li>
+          <li><div class="row"><h3>Payments and revenue collection</h3><p>Digital payment and collection systems with reconciliation and reporting.</p></div></li>
+          <li><div class="row"><h3>AI and automation</h3><p>Document processing, assistants and workflow automation with human oversight.</p></div></li>
+          <li><div class="row"><h3>ICT consultancy</h3><p>Feasibility studies, specifications, system audits and project oversight.</p></div></li>
+          <li><div class="row"><h3>Support and maintenance</h3><p>Service-level support, monitoring, security updates and user training.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tone-navy" aria-labelledby="deliver-title">
+      <div class="container">
+        <div class="cols even mb-6">
+          <h2 id="deliver-title" class="h2 mw-16">How we deliver public and enterprise contracts.</h2>
+          <p class="lede mw-prose" style="align-self:end">Clear governance, documented work and accountability at every stage.</p>
+        </div>
+        <ol class="columns four reveal">
+          <li><span class="k">Inception</span><h3>Plan and agree</h3><p>Inception report, detailed work plan, risk register and agreed acceptance criteria.</p></li>
+          <li><span class="k">Delivery</span><h3>Build in phases</h3><p>Milestone-based delivery with demonstrations and regular progress reports.</p></li>
+          <li><span class="k">Acceptance</span><h3>Test and hand over</h3><p>User acceptance testing, documentation, source code and training for your staff.</p></li>
+          <li><span class="k">Support</span><h3>Run and maintain</h3><p>Support under an agreed service level, with security updates and reporting.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section tone-white" aria-labelledby="docs-title">
+      <div class="container cols even">
+        <div class="reveal">
+          <h2 id="docs-title" class="h2 mw-16">For procurement officers.</h2>
+          <p class="lede mt-3 mw-prose">Send us your tender document or invitation and we will confirm whether we intend to bid. We provide the company and compliance documents your tender asks for, together with a capability statement.</p>
+          <div class="actions mt-5"><a class="btn btn-cta" href="/contact">Send a tender</a></div>
+        </div>
+        <dl class="spec reveal" style="--d:100ms">
+          <div><dt>Legal name</dt><dd>${COMPANY}</dd></div>
+          <div><dt>Trading name</dt><dd>Oryne</dd></div>
+          <div><dt>Bid contact</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
+          <div><dt>We bid as</dt><dd>Prime contractor, subcontractor or consortium partner</dd></div>
+          <div><dt>Documents</dt><dd>Provided on request with each bid</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section tone-plum" aria-labelledby="partner-title">
+      <div class="container cols even">
+        <h2 id="partner-title" class="h2 mw-16 reveal">Partner with us on a bid.</h2>
+        <div class="reveal">
+          <p class="lede">Are you a systems integrator, consultancy or contractor bidding for a larger contract? We join consortia as the software, AI or payments partner, and we bring other partners in when a tender needs skills we do not have.</p>
+          <div class="actions mt-5"><a class="btn btn-cta" href="/contact">Propose a partnership</a></div>
+        </div>
+      </div>
+    </section>
+${closing('Have a tender we should see?')}
+`)
+
+/* ---------------- Sitemap, robots, manifest ---------------- */
+const today = new Date().toISOString().slice(0, 10)
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((u) => `  <url><loc>${SITE}${u.path}</loc><lastmod>${today}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}
+</urlset>
+`)
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`)
+writeFileSync(join(OUT, 'site.webmanifest'), JSON.stringify({
+  name: 'Oryne', short_name: 'Oryne', description: 'Software, AI and payment systems for businesses.',
+  start_url: '/', display: 'browser', background_color: '#ffffff', theme_color: '#3b2352',
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
+}, null, 2) + '\n')
 
 console.log('done')
