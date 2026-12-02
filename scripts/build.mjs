@@ -167,9 +167,9 @@ const page = (file, meta, active, body) => {
 /* ---------------- Content ---------------- */
 const services = [
   { id: 'software', t: 'Software development',
-    d: 'Websites, web and mobile apps, APIs and dashboards.',
+    d: 'Websites, Android and iOS apps, APIs and dashboards.',
     long: 'From a company website to a full platform with accounts, dashboards and integrations. We design the product, write clean, tested code and stay on to maintain it after launch.',
-    get: ['Websites and landing pages', 'Web and mobile applications', 'APIs and backend systems', 'Admin dashboards and portals'],
+    get: ['Websites and landing pages', 'Web applications', 'Android and iOS apps', 'APIs and backend systems', 'Admin dashboards and portals'],
     ex: ['Customer portal', 'Booking and scheduling app', 'Operations dashboard'] },
   { id: 'ai', t: 'AI solutions',
     d: 'Assistants and agents connected to your data, with limits you set.',
@@ -292,6 +292,23 @@ const faqSchema = {
   mainEntity: faqItems.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 }
 
+const ARDENA = 'https://ardena.co.ke'
+const ardenaBlock = (headingTag = 'h2', id = 'ardena-title') => `
+      <div class="container cols even">
+        <div class="reveal">
+          <${headingTag} id="${id}" class="h2 mw-16">Ardena runs on Oryne.</${headingTag}>
+          <p class="lede mt-3 mw-prose">Ardena is an online car rental platform in Kenya. Oryne is now its technology partner, maintaining its website and its Android and iOS apps for customers, and building the products that come next.</p>
+          <div class="actions mt-5"><a class="btn btn-cta" href="${ARDENA}" rel="noopener">Visit ardena.co.ke</a><a class="btn btn-line" href="/contact">Work with us like Ardena</a></div>
+        </div>
+        <dl class="spec">
+          <div><dt>Partner</dt><dd>Ardena</dd></div>
+          <div><dt>Industry</dt><dd>Online car rental</dd></div>
+          <div><dt>Market</dt><dd>Kenya</dd></div>
+          <div><dt>Platforms</dt><dd>Website, Android app, iOS app</dd></div>
+          <div><dt>Our role</dt><dd>Maintenance, support and new product development</dd></div>
+        </dl>
+      </div>`
+
 /* ---------------- Home ---------------- */
 page('index.html', {
   title: 'Oryne — Software Development, AI & Payment Integration Company',
@@ -344,6 +361,9 @@ ${marquee()}
         <div class="reveal">${steps}
         </div>
       </div>
+    </section>
+
+    <section class="section tone-plum" aria-labelledby="ardena-title">${ardenaBlock()}
     </section>
 
     <section class="section tone-white" aria-labelledby="sectors-title">
@@ -454,7 +474,7 @@ page('ventures.html', {
   description: 'The digital products and platforms Oryne develops, operates and licenses, starting with Oryne Pay: wallets for AI agents with spending limits enforced on Stellar.',
   path: '/ventures',
   crumb: 'Ventures',
-  schema: [{ '@type': 'SoftwareApplication', name: 'Oryne Pay', url: `${PAY}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: { '@id': `${SITE}/#organization` }, description: 'Wallets for AI agents with spending limits enforced by a smart contract on Stellar.' }],
+  schema: [{ '@type': 'Organization', name: 'Ardena', url: 'https://ardena.co.ke/', description: 'Online car rental platform in Kenya. Website, Android and iOS apps maintained and developed by Oryne.' }, { '@type': 'SoftwareApplication', name: 'Oryne Pay', url: `${PAY}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', publisher: { '@id': `${SITE}/#organization` }, description: 'Wallets for AI agents with spending limits enforced by a smart contract on Stellar.' }],
 }, 'ventures', `
 ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne develops its own digital platforms. They prove our engineering in production, and partners can license them.')}
 
@@ -489,6 +509,10 @@ ${pageHero('Products we build, run and license.', 'Alongside client work, Oryne 
           <div><h3>License</h3><p>Partners can license, white-label or integrate it under their own brand.</p></div>
         </div>
       </div>
+    </section>
+
+    <section id="partners" class="section tone-plum" aria-labelledby="ardena-title">
+      <div class="container mb-6"><p class="lede mw-prose">Beyond our own products, we maintain and develop platforms for partner businesses.</p></div>${ardenaBlock()}
     </section>
 
     <section id="next" class="section tone-white" aria-labelledby="next-title">
@@ -746,6 +770,7 @@ ${pageHero('Technology delivery for government and enterprise.', 'We respond to 
           <div><dt>Registration</dt><dd>Kenya, company no. ${COMPANY_NO}</dd></div>
           <div><dt>Policies</dt><dd><a class="link" href="/ethics">Anti-bribery and ethics</a>, <a class="link" href="/data-processing">data processing</a>, <a class="link" href="/service-levels">service levels</a></dd></div>
           <div><dt>Bid contact</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
+          <div><dt>Current engagement</dt><dd>Ardena car rental platform: website, Android and iOS apps</dd></div>
           <div><dt>We bid as</dt><dd>Prime contractor, subcontractor or consortium partner</dd></div>
           <div><dt>Documents</dt><dd>Provided on request with each bid</dd></div>
         </dl>
