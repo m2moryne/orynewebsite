@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Oryne — Request a Free Quote or Consultation</title>
-  <meta name="description" content="Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal." />
+  <meta name="description" content="Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal." />
   <link rel="canonical" href="https://oryne.org/contact" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oryne Northbridge Network Limited" />
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Oryne" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Contact Oryne — Request a Free Quote or Consultation" />
-  <meta property="og:description" content="Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal." />
+  <meta property="og:description" content="Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal." />
   <meta property="og:url" content="https://oryne.org/contact" />
   <meta property="og:image" content="https://oryne.org/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oryneorg" />
   <meta name="twitter:title" content="Contact Oryne — Request a Free Quote or Consultation" />
-  <meta name="twitter:description" content="Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal." />
+  <meta name="twitter:description" content="Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal." />
   <meta name="twitter:image" content="https://oryne.org/og-image.png" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -116,7 +116,7 @@
         "@id": "https://oryne.org/contact#webpage",
         "url": "https://oryne.org/contact",
         "name": "Contact Oryne — Request a Free Quote or Consultation",
-        "description": "Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal.",
+        "description": "Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal.",
         "isPartOf": {
           "@id": "https://oryne.org/#website"
         },
@@ -162,7 +162,6 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/what-we-do">Services</a>
         <a href="/consulting">Consulting</a>
-        <a href="/tenders">Tenders</a>
         <a href="/ventures">Ventures</a>
         <a href="/about">About</a>
         <a href="/contact" aria-current="page">Contact</a>
@@ -177,7 +176,6 @@
         <li><a href="/">Home</a></li>
         <li><a href="/what-we-do">Services</a></li>
         <li><a href="/consulting">Consulting</a></li>
-        <li><a href="/tenders">Tenders</a></li>
         <li><a href="/ventures">Ventures</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact" aria-current="page">Contact</a></li>
@@ -212,24 +210,29 @@
           <p class="body mt-4">Or email <a class="link" href="mailto:info@oryne.org">info@oryne.org</a></p>
         </div>
         <div class="form-card">
-          <h2 id="form-title" class="h3">Request a free quote</h2>
-          <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-          <form id="contact-form" class="form mt-4" action="https://formspree.io/f/xeagywel" method="POST">
-            <input type="hidden" name="_subject" value="New quote request from oryne.org" />
-            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="two">
-              <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
-              <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-            </div>
-            <div class="two">
-              <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
-              <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
-            </div>
-            <div class="two">
-              <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
-                <select id="topic" name="topic" required>
-                  <option value="" selected disabled>Choose one</option>
-                  <option>Software development</option>
+          <div class="tabs" role="tablist" aria-label="Type of message">
+            <button type="button" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="true">Request a quote</button>
+            <button type="button" role="tab" id="tab-enquiry" aria-controls="panel-enquiry" aria-selected="false" tabindex="-1">General enquiry</button>
+          </div>
+          <div id="panel-quote" role="tabpanel" aria-labelledby="tab-quote">
+            <h2 id="form-title" class="h3">Request a free quote</h2>
+            <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+            <form class="form mt-4 js-form" action="https://formspree.io/f/xeagywel" method="POST" data-success="Thank you. Your quote request is on its way. We will reply by email to set up a free discovery call.">
+              <input type="hidden" name="_subject" value="New quote request from oryne.org" />
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="two">
+                <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
+                <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
+                <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
+                  <select id="topic" name="topic" required>
+                    <option value="" selected disabled>Choose one</option>
+                    <option>Software development</option>
                   <option>AI solutions</option>
                   <option>E-commerce</option>
                   <option>Business automation</option>
@@ -237,20 +240,47 @@
                   <option>Merchant services</option>
                   <option>Technology consultancy</option>
                   <option>Product licensing</option>
-                  <option>Consulting</option><option>Tender or RFP</option><option>Partnership</option><option>Something else</option>
+                    <option>Consulting</option><option>Partnership</option><option>Something else</option>
+                  </select>
+                </div>
+                <div class="field"><label for="budget">Estimated budget</label>
+                  <select id="budget" name="budget">
+                    <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
+              <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+          <div id="panel-enquiry" role="tabpanel" aria-labelledby="tab-enquiry" hidden>
+            <h2 class="h3">General enquiry</h2>
+            <p class="small mt-1">Questions, partnerships, press, careers or suppliers. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+            <form class="form mt-4 js-form" action="https://formspree.io/f/myewrabe" method="POST" data-success="Thank you. Your message is on its way. We will reply by email.">
+              <input type="hidden" name="_subject" value="New general enquiry from oryne.org" />
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="two">
+                <div class="field"><label for="g-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="g-name" name="name" autocomplete="name" required /></div>
+                <div class="field"><label for="g-email">Email <span class="req" aria-hidden="true">*</span></label><input id="g-email" name="email" type="email" autocomplete="email" required /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="g-org">Organisation</label><input id="g-org" name="organisation" autocomplete="organization" /></div>
+                <div class="field"><label for="g-phone">Phone or WhatsApp</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" /></div>
+              </div>
+              <div class="field"><label for="g-subject">Subject <span class="req" aria-hidden="true">*</span></label>
+                <select id="g-subject" name="subject" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>General question</option><option>Partnership</option><option>Media and press</option><option>Careers</option><option>Supplier or vendor</option><option>Oryne Pay</option><option>Something else</option>
                 </select>
               </div>
-              <div class="field"><label for="budget">Estimated budget</label>
-                <select id="budget" name="budget">
-                  <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option>
-                </select>
-              </div>
-            </div>
-            <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
-            <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
+              <div class="field"><label for="g-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="g-message" name="message" required></textarea></div>
+              <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send message</button></div>
             <p class="form-status" role="status" aria-live="polite"></p>
             <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
-          </form>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -264,7 +294,7 @@
           <p>Oryne is the trading name of Oryne Northbridge Network Limited. Software, AI, commerce and payment systems for businesses.</p>
         </div>
         <div class="footer-cols">
-          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/tenders">Tenders &amp; procurement</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
+          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
           <div><h2>Ventures</h2><ul><li><a href="https://pay.oryne.org">Oryne Pay</a></li><li><a href="https://pay.oryne.org/docs">Oryne Pay docs</a></li></ul></div>
           <div><h2>Open source</h2><ul><li><a href="https://github.com/m2moryne/Oryne">GitHub</a></li><li><a href="https://www.npmjs.com/org/oryne">npm</a></li><li><a href="https://pypi.org/project/oryne/">PyPI</a></li></ul></div>
           <div><h2>Connect</h2><ul><li><a href="mailto:info@oryne.org">info@oryne.org</a></li><li><a href="https://x.com/oryneorg">X</a></li></ul></div>

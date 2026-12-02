@@ -379,3 +379,13 @@ ul, ol { padding: 0; list-style: none; }
 .quote { margin: 2.5rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--orange); max-width: 38rem; }
 .quote p { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; letter-spacing: -0.01em; font-weight: 500; }
 .quote footer { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
+
+/* Contact page: switch between the quote and general enquiry forms */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--charcoal); margin-bottom: 2rem; }
+.tabs button {
+  font: 600 .875rem var(--sans); padding: .9rem 1rem; border: 0; background: transparent; color: var(--charcoal); cursor: pointer;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.tabs button + button { border-left: 1px solid var(--charcoal); }
+.tabs button[aria-selected="true"] { background: var(--charcoal); color: var(--white); }
+.tabs button:hover:not([aria-selected="true"]) { background: rgba(31, 31, 31, .06); }

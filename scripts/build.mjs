@@ -12,7 +12,6 @@ const EMAIL = 'info@oryne.org'
 const nav = [
   { href: '/what-we-do', label: 'Services', key: 'services' },
   { href: '/consulting', label: 'Consulting', key: 'consulting' },
-  { href: '/tenders', label: 'Tenders', key: 'tenders' },
   { href: '/ventures', label: 'Ventures', key: 'ventures' },
   { href: '/about', label: 'About', key: 'about' },
   { href: '/contact', label: 'Contact', key: 'contact' },
@@ -132,7 +131,7 @@ const footer = `
           <p>Oryne is the trading name of ${COMPANY}. Software, AI, commerce and payment systems for businesses.</p>
         </div>
         <div class="footer-cols">
-          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/tenders">Tenders &amp; procurement</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
+          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
           <div><h2>Ventures</h2><ul><li><a href="${PAY}">Oryne Pay</a></li><li><a href="${PAY}/docs">Oryne Pay docs</a></li></ul></div>
           <div><h2>Open source</h2><ul><li><a href="https://github.com/m2moryne/Oryne">GitHub</a></li><li><a href="https://www.npmjs.com/org/oryne">npm</a></li><li><a href="https://pypi.org/project/oryne/">PyPI</a></li></ul></div>
           <div><h2>Connect</h2><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="https://x.com/oryneorg">X</a></li></ul></div>
@@ -315,6 +314,14 @@ const ardenaBlock = (headingTag = 'h2', id = 'ardena-title') => `
         </dl>
       </div>`
 
+const req = '<span class="req" aria-hidden="true">*</span>'
+const reqNote = `<p class="small mt-1">Fields marked ${req} are required.</p>`
+const hidden = (subject) => `<input type="hidden" name="_subject" value="${subject}" />
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />`
+const formFoot = (label) => `<div class="actions mt-2"><button class="btn btn-cta" type="submit">${label}</button></div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>`
+
 /* ---------------- Home ---------------- */
 page('index.html', {
   title: 'Oryne — Software Development, AI & Payment Integration Company',
@@ -376,11 +383,10 @@ ${marquee()}
       <div class="container cols">
         <div class="aside">
           <h2 id="sectors-title" class="h2">Beyond projects</h2>
-          <p class="body mt-3 mw-prose">The same team advises leadership teams and bids for public and enterprise technology contracts.</p>
+          <p class="body mt-3 mw-prose">The same team advises leadership teams and builds platforms of its own.</p>
         </div>
         <ul class="index reveal">
           <li><a href="/consulting"><h3>Consulting</h3><p>Strategy, architecture, AI readiness and fractional CTO support.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="/tenders"><h3>Tenders and procurement</h3><p>Government, NGO and enterprise technology tenders and RFPs.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
           <li><a href="/ventures"><h3>Ventures</h3><p>Platforms we build and run ourselves, available to license.</p><span class="go" aria-hidden="true">&rarr;</span></a></li>
         </ul>
       </div>
@@ -598,7 +604,7 @@ ${closing('Let&rsquo;s work together.')}
 /* ---------------- Contact ---------------- */
 page('contact.html', {
   title: 'Contact Oryne — Request a Free Quote or Consultation',
-  description: 'Tell Oryne about your software, AI, payments or consulting project, or send us a tender. Free discovery call and a fixed-price proposal.',
+  description: 'Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal.',
   path: '/contact',
   crumb: 'Contact',
   priority: '0.8',
@@ -618,38 +624,67 @@ ${pageHero('Tell us about your project.', 'Share a few details and we will get b
           <p class="body mt-4">Or email <a class="link" href="mailto:${EMAIL}">${EMAIL}</a></p>
         </div>
         <div class="form-card">
-          <h2 id="form-title" class="h3">Request a free quote</h2>
-          <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-          <form id="contact-form" class="form mt-4" action="https://formspree.io/f/xeagywel" method="POST">
-            <input type="hidden" name="_subject" value="New quote request from oryne.org" />
-            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <div class="two">
-              <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
-              <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-            </div>
-            <div class="two">
-              <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
-              <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
-            </div>
-            <div class="two">
-              <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
-                <select id="topic" name="topic" required>
+          <div class="tabs" role="tablist" aria-label="Type of message">
+            <button type="button" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="true">Request a quote</button>
+            <button type="button" role="tab" id="tab-enquiry" aria-controls="panel-enquiry" aria-selected="false" tabindex="-1">General enquiry</button>
+          </div>
+          <div id="panel-quote" role="tabpanel" aria-labelledby="tab-quote">
+            <h2 id="form-title" class="h3">Request a free quote</h2>
+            <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+            <form class="form mt-4 js-form" action="https://formspree.io/f/xeagywel" method="POST" data-success="Thank you. Your quote request is on its way. We will reply by email to set up a free discovery call.">
+              <input type="hidden" name="_subject" value="New quote request from oryne.org" />
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="two">
+                <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
+                <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
+                <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
+                  <select id="topic" name="topic" required>
+                    <option value="" selected disabled>Choose one</option>
+  ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
+                    <option>Consulting</option><option>Partnership</option><option>Something else</option>
+                  </select>
+                </div>
+                <div class="field"><label for="budget">Estimated budget</label>
+                  <select id="budget" name="budget">
+                    <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
+              <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+          <div id="panel-enquiry" role="tabpanel" aria-labelledby="tab-enquiry" hidden>
+            <h2 class="h3">General enquiry</h2>
+            <p class="small mt-1">Questions, partnerships, press, careers or suppliers. Fields marked ${req} are required.</p>
+            <form class="form mt-4 js-form" action="https://formspree.io/f/myewrabe" method="POST" data-success="Thank you. Your message is on its way. We will reply by email.">
+              ${hidden('New general enquiry from oryne.org')}
+              <div class="two">
+                <div class="field"><label for="g-name">Full name ${req}</label><input id="g-name" name="name" autocomplete="name" required /></div>
+                <div class="field"><label for="g-email">Email ${req}</label><input id="g-email" name="email" type="email" autocomplete="email" required /></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="g-org">Organisation</label><input id="g-org" name="organisation" autocomplete="organization" /></div>
+                <div class="field"><label for="g-phone">Phone or WhatsApp</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" /></div>
+              </div>
+              <div class="field"><label for="g-subject">Subject ${req}</label>
+                <select id="g-subject" name="subject" required>
                   <option value="" selected disabled>Choose one</option>
-${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
-                  <option>Consulting</option><option>Tender or RFP</option><option>Partnership</option><option>Something else</option>
+                  <option>General question</option><option>Partnership</option><option>Media and press</option><option>Careers</option><option>Supplier or vendor</option><option>Oryne Pay</option><option>Something else</option>
                 </select>
               </div>
-              <div class="field"><label for="budget">Estimated budget</label>
-                <select id="budget" name="budget">
-                  <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option>
-                </select>
-              </div>
-            </div>
-            <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
-            <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
-            <p class="form-status" role="status" aria-live="polite"></p>
-            <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
-          </form>
+              <div class="field"><label for="g-message">Message ${req}</label><textarea id="g-message" name="message" required></textarea></div>
+              ${formFoot('Send message')}
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -682,7 +717,7 @@ page('consulting.html', {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Consulting services', itemListElement: consult.map(([t, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t, description: d } })) } }],
 }, 'consulting', `
 ${pageHero('Technology advice from people who build.', 'Independent consulting for leadership teams, investors and public bodies. We build and run software ourselves, so our advice is practical, costed and deliverable.',
-  `<a class="btn btn-cta" href="/contact">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a>`)}
+  `<a class="btn btn-cta" href="#consult-form">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a>`)}
 
     <section class="section tone-white" aria-labelledby="areas-title" style="padding-top:0">
       <div class="container cols">
@@ -718,81 +753,51 @@ ${consult.map(([t, d]) => `          <li><div class="row"><h3>${t}</h3><p>${d}</
         </div>
       </div>
     </section>
-${closing('Book a consultation.')}
-`)
-
-/* ---------------- Tenders ---------------- */
-page('tenders.html', {
-  title: 'Tenders & Procurement — Government and Enterprise Technology Contracts | Oryne',
-  description: 'Oryne bids for government, NGO and enterprise technology tenders: software development, systems integration, digital platforms, payment integration, AI, ICT consultancy and support and maintenance.',
-  path: '/tenders',
-  crumb: 'Tenders',
-  priority: '0.9',
-  schema: [{ '@type': 'Service', '@id': `${SITE}/tenders#service`, name: 'Technology delivery for government and enterprise', serviceType: 'Software development and systems integration', provider: { '@id': `${SITE}/#organization` }, audience: { '@type': 'Audience', audienceType: 'Government, NGOs and enterprises' } }],
-}, 'tenders', `
-${pageHero('Technology delivery for government and enterprise.', 'We respond to tenders, RFPs and expressions of interest for software, digital platforms, payments, AI and ICT consultancy, and we deliver them with the governance public and enterprise buyers expect.',
-  `<a class="btn btn-cta" href="/contact">Send us a tender</a><a class="btn btn-line" href="mailto:${EMAIL}?subject=Tender%20invitation">Email the bid team</a>`)}
-
-    <section class="section tone-white" aria-labelledby="scope-title" style="padding-top:0">
+    <section id="consult-form" class="section tone-navy" aria-labelledby="consult-title">
       <div class="container cols">
-        <div class="aside"><h2 id="scope-title" class="h2">What we bid for</h2><p class="body mt-3 mw-prose">Open tenders, restricted tenders, RFPs, RFQs and expressions of interest.</p></div>
-        <ul class="index reveal">
-          <li><div class="row"><h3>Custom software and portals</h3><p>Citizen and customer portals, management information systems and internal applications.</p></div></li>
-          <li><div class="row"><h3>Websites and digital platforms</h3><p>Accessible, secure websites and platforms with content management and hosting.</p></div></li>
-          <li><div class="row"><h3>Systems integration</h3><p>Connecting existing systems, databases and third-party services through reliable APIs.</p></div></li>
-          <li><div class="row"><h3>Payments and revenue collection</h3><p>Digital payment and collection systems with reconciliation and reporting.</p></div></li>
-          <li><div class="row"><h3>AI and automation</h3><p>Document processing, assistants and workflow automation with human oversight.</p></div></li>
-          <li><div class="row"><h3>ICT consultancy</h3><p>Feasibility studies, specifications, system audits and project oversight.</p></div></li>
-          <li><div class="row"><h3>Support and maintenance</h3><p>Service-level support, monitoring, security updates and user training.</p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section tone-navy" aria-labelledby="deliver-title">
-      <div class="container">
-        <div class="cols even mb-6">
-          <h2 id="deliver-title" class="h2 mw-16">How we deliver public and enterprise contracts.</h2>
-          <p class="lede mw-prose" style="align-self:end">Clear governance, documented work and accountability at every stage.</p>
+        <div class="aside">
+          <h2 class="h2 mw-12">Book a consultation.</h2>
+          <p class="lede mt-3">Tell us what you are deciding or what worries you. We reply to arrange a first conversation, free of charge, and then propose the right engagement.</p>
+          <ol class="steps-list mt-4">
+            <li><h3>Free first conversation</h3><p>Thirty to sixty minutes to understand the question.</p></li>
+            <li><h3>Written proposal</h3><p>Scope, approach, timeline and a fixed fee.</p></li>
+            <li><h3>Work begins</h3><p>Assessment, retainer or fractional CTO, as agreed.</p></li>
+          </ol>
         </div>
-        <ol class="columns four reveal">
-          <li><span class="k">Inception</span><h3>Plan and agree</h3><p>Inception report, detailed work plan, risk register and agreed acceptance criteria.</p></li>
-          <li><span class="k">Delivery</span><h3>Build in phases</h3><p>Milestone-based delivery with demonstrations and regular progress reports.</p></li>
-          <li><span class="k">Acceptance</span><h3>Test and hand over</h3><p>User acceptance testing, documentation, source code and training for your staff.</p></li>
-          <li><span class="k">Support</span><h3>Run and maintain</h3><p>Support under an agreed service level, with security updates and reporting.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section tone-white" aria-labelledby="docs-title">
-      <div class="container cols even">
-        <div class="reveal">
-          <h2 id="docs-title" class="h2 mw-16">For procurement officers.</h2>
-          <p class="lede mt-3 mw-prose">Send us your tender document or invitation and we will confirm whether we intend to bid. We provide the company and compliance documents your tender asks for, together with a capability statement.</p>
-          <div class="actions mt-5"><a class="btn btn-cta" href="/contact">Send a tender</a></div>
-        </div>
-        <dl class="spec reveal" style="--d:100ms">
-          <div><dt>Legal name</dt><dd>${COMPANY}</dd></div>
-          <div><dt>Trading name</dt><dd>Oryne</dd></div>
-          <div><dt>Registration</dt><dd>Kenya, company no. ${COMPANY_NO}</dd></div>
-          <div><dt>Policies</dt><dd><a class="link" href="/ethics">Anti-bribery and ethics</a>, <a class="link" href="/data-processing">data processing</a>, <a class="link" href="/service-levels">service levels</a></dd></div>
-          <div><dt>Bid contact</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
-          <div><dt>Current engagement</dt><dd>Ardena car rental platform: website, Android and iOS apps, since August 2026. Ardena is a sister company under shared ownership.</dd></div>
-          <div><dt>We bid as</dt><dd>Prime contractor, subcontractor or consortium partner</dd></div>
-          <div><dt>Documents</dt><dd>Provided on request with each bid</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section tone-plum" aria-labelledby="partner-title">
-      <div class="container cols even">
-        <h2 id="partner-title" class="h2 mw-16 reveal">Partner with us on a bid.</h2>
-        <div class="reveal">
-          <p class="lede">Are you a systems integrator, consultancy or contractor bidding for a larger contract? We join consortia as the software, AI or payments partner, and we bring other partners in when a tender needs skills we do not have.</p>
-          <div class="actions mt-5"><a class="btn btn-cta" href="/contact">Propose a partnership</a></div>
+        <div class="form-card">
+          <h2 id="consult-title" class="h3">Consultation request</h2>
+          ${reqNote}
+          <form class="form mt-4 js-form" action="https://formspree.io/f/xaeorzly" method="POST" data-success="Thank you. Your consultation request is on its way. We will reply by email to arrange a first conversation.">
+            ${hidden('New consultation request from oryne.org')}
+            <div class="two">
+              <div class="field"><label for="c-name">Full name ${req}</label><input id="c-name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="c-email">Email ${req}</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="c-org">Organisation</label><input id="c-org" name="organisation" autocomplete="organization" /></div>
+              <div class="field"><label for="c-role">Your role</label><input id="c-role" name="role" autocomplete="organization-title" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="c-area">Area of advice ${req}</label>
+                <select id="c-area" name="area" required>
+                  <option value="" selected disabled>Choose one</option>
+${consult.map(([t]) => `                  <option>${t}</option>`).join('\n')}
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field"><label for="c-type">Preferred engagement</label>
+                <select id="c-type" name="engagement">
+                  <option>Not sure yet</option><option>Assessment</option><option>Advisory retainer</option><option>Fractional CTO</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="c-phone">Phone or WhatsApp</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" /></div>
+            <div class="field"><label for="c-message">What would you like advice on? ${req}</label><textarea id="c-message" name="message" placeholder="The decision, problem or plan, and any deadline." required></textarea></div>
+            ${formFoot('Request consultation')}
+          </form>
         </div>
       </div>
     </section>
-${closing('Have a tender we should see?')}
 `)
 
 /* ---------------- Legal ---------------- */

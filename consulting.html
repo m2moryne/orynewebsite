@@ -234,7 +234,6 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/what-we-do">Services</a>
         <a href="/consulting" aria-current="page">Consulting</a>
-        <a href="/tenders">Tenders</a>
         <a href="/ventures">Ventures</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
@@ -249,7 +248,6 @@
         <li><a href="/">Home</a></li>
         <li><a href="/what-we-do">Services</a></li>
         <li><a href="/consulting" aria-current="page">Consulting</a></li>
-        <li><a href="/tenders">Tenders</a></li>
         <li><a href="/ventures">Ventures</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
@@ -267,7 +265,7 @@
         <h1 id="page-title" class="display mw-16">Technology advice from people who build.</h1>
         <div class="hero-foot">
           <p class="lede mw-prose" style="margin:0">Independent consulting for leadership teams, investors and public bodies. We build and run software ourselves, so our advice is practical, costed and deliverable.</p>
-          <div class="actions"><a class="btn btn-cta" href="/contact">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a></div>
+          <div class="actions"><a class="btn btn-cta" href="#consult-form">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a></div>
         </div>
       </div>
     </section>
@@ -313,12 +311,59 @@
         </div>
       </div>
     </section>
-
-    <section class="closing tone-navy" aria-labelledby="closing-title">
-      <div class="container">
-        <h2 id="closing-title" class="display mw-16 reveal">Book a consultation.</h2>
-        <div class="reveal"><a class="mail" href="mailto:info@oryne.org">info@oryne.org</a></div>
-        <div class="actions mt-5 reveal"><a class="btn btn-cta" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
+    <section id="consult-form" class="section tone-navy" aria-labelledby="consult-title">
+      <div class="container cols">
+        <div class="aside">
+          <h2 class="h2 mw-12">Book a consultation.</h2>
+          <p class="lede mt-3">Tell us what you are deciding or what worries you. We reply to arrange a first conversation, free of charge, and then propose the right engagement.</p>
+          <ol class="steps-list mt-4">
+            <li><h3>Free first conversation</h3><p>Thirty to sixty minutes to understand the question.</p></li>
+            <li><h3>Written proposal</h3><p>Scope, approach, timeline and a fixed fee.</p></li>
+            <li><h3>Work begins</h3><p>Assessment, retainer or fractional CTO, as agreed.</p></li>
+          </ol>
+        </div>
+        <div class="form-card">
+          <h2 id="consult-title" class="h3">Consultation request</h2>
+          <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+          <form class="form mt-4 js-form" action="https://formspree.io/f/xaeorzly" method="POST" data-success="Thank you. Your consultation request is on its way. We will reply by email to arrange a first conversation.">
+            <input type="hidden" name="_subject" value="New consultation request from oryne.org" />
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="two">
+              <div class="field"><label for="c-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="c-name" name="name" autocomplete="name" required /></div>
+              <div class="field"><label for="c-email">Email <span class="req" aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="c-org">Organisation</label><input id="c-org" name="organisation" autocomplete="organization" /></div>
+              <div class="field"><label for="c-role">Your role</label><input id="c-role" name="role" autocomplete="organization-title" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="c-area">Area of advice <span class="req" aria-hidden="true">*</span></label>
+                <select id="c-area" name="area" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>Digital strategy and roadmaps</option>
+                  <option>AI readiness and adoption</option>
+                  <option>Payments and fintech advisory</option>
+                  <option>Architecture and security review</option>
+                  <option>Technical due diligence</option>
+                  <option>Fractional CTO</option>
+                  <option>Procurement and specification support</option>
+                  <option>Digital transformation</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field"><label for="c-type">Preferred engagement</label>
+                <select id="c-type" name="engagement">
+                  <option>Not sure yet</option><option>Assessment</option><option>Advisory retainer</option><option>Fractional CTO</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="c-phone">Phone or WhatsApp</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" /></div>
+            <div class="field"><label for="c-message">What would you like advice on? <span class="req" aria-hidden="true">*</span></label><textarea id="c-message" name="message" placeholder="The decision, problem or plan, and any deadline." required></textarea></div>
+            <div class="actions mt-2"><button class="btn btn-cta" type="submit">Request consultation</button></div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -331,7 +376,7 @@
           <p>Oryne is the trading name of Oryne Northbridge Network Limited. Software, AI, commerce and payment systems for businesses.</p>
         </div>
         <div class="footer-cols">
-          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/tenders">Tenders &amp; procurement</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
+          <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/what-we-do">Services</a></li><li><a href="/consulting">Consulting</a></li><li><a href="/ventures">Ventures</a></li><li><a href="/contact">Contact</a></li></ul></div>
           <div><h2>Ventures</h2><ul><li><a href="https://pay.oryne.org">Oryne Pay</a></li><li><a href="https://pay.oryne.org/docs">Oryne Pay docs</a></li></ul></div>
           <div><h2>Open source</h2><ul><li><a href="https://github.com/m2moryne/Oryne">GitHub</a></li><li><a href="https://www.npmjs.com/org/oryne">npm</a></li><li><a href="https://pypi.org/project/oryne/">PyPI</a></li></ul></div>
           <div><h2>Connect</h2><ul><li><a href="mailto:info@oryne.org">info@oryne.org</a></li><li><a href="https://x.com/oryneorg">X</a></li></ul></div>

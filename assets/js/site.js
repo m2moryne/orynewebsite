@@ -92,11 +92,31 @@
     });
   }
 
-  /* ---------- Quote form → Formspree ---------- */
-  var form = document.getElementById('contact-form');
-  if (form) {
+  /* ---------- Contact tabs: quote or general enquiry ---------- */
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(next); next.focus();
+    });
+  });
+  if (location.hash === '#enquiry' && document.getElementById('tab-enquiry')) selectTab(document.getElementById('tab-enquiry'));
+
+  /* ---------- Forms → Formspree ---------- */
+  document.querySelectorAll('form.js-form').forEach(function (form) {
     var status = form.querySelector('.form-status');
     var button = form.querySelector('button[type="submit"]');
+    var label = button.textContent;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -116,15 +136,19 @@
           var done = document.createElement('div');
           done.className = 'form-done';
           done.setAttribute('role', 'status');
-          done.innerHTML = '<h3>Thank you. Your request is on its way.</h3><p>We have received your details and will reply by email to set up a free discovery call. If it is urgent, write to <a class="link" href="mailto:info@oryne.org">info@oryne.org</a>.</p>';
+          var h = document.createElement('h3');
+          h.textContent = form.getAttribute('data-success') || 'Thank you. Your message is on its way.';
+          var p = document.createElement('p');
+          p.innerHTML = 'If it is urgent, write to <a class="link" href="mailto:info@oryne.org">info@oryne.org</a>.';
+          done.appendChild(h); done.appendChild(p);
           form.replaceWith(done);
         })
         .catch(function (err) {
           status.className = 'form-status err';
           status.textContent = err.message + ' Please try again, or email info@oryne.org.';
           button.disabled = false;
-          button.textContent = 'Send request';
+          button.textContent = label;
         });
     });
-  }
+  });
 })();
