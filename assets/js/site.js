@@ -1,4 +1,4 @@
-// Oryne company site: navigation, scroll motion and the quote form.
+// Oryne company site: navigation, scroll motion, booking pop-up and forms.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -19,6 +19,14 @@
   if (toggle) toggle.addEventListener('click', function () { setOpen(!wrap.classList.contains('is-open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setOpen(false); });
+
+  // Mobile quick bar appears once the visitor scrolls past the first screen.
+  var bar = document.querySelector('.mobile-bar');
+  if (bar) {
+    var onScroll = function () { bar.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.6); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -112,6 +120,130 @@
   });
   if (location.hash === '#enquiry' && document.getElementById('tab-enquiry')) selectTab(document.getElementById('tab-enquiry'));
 
+  /* ---------- Book a call: Cal.com pop-up ---------- */
+  var CAL_LINK = 'oryne-org-osepsz/30min';
+  function loadCal() {
+    if (window.Cal) return;
+    (function (C, A, L) {
+      var p = function (a, ar) { a.q.push(ar); };
+      var d = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal, ar = arguments;
+        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+        if (ar[0] === L) {
+          var api = function () { p(api, arguments); };
+          var namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
+          else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    window.Cal('init', 'book', { origin: 'https://cal.com' });
+    window.Cal.ns.book('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: false, cssVarsPerTheme: { light: { 'cal-brand': '#fc771f' }, dark: { 'cal-brand': '#fc771f' } } });
+  }
+  document.querySelectorAll('[data-cal]').forEach(function (a) {
+    // Start loading on intent so the pop-up opens quickly.
+    a.addEventListener('pointerenter', loadCal, { once: true });
+    a.addEventListener('focus', loadCal, { once: true });
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open a tab if they want one
+      e.preventDefault();
+      setOpen(false);
+      loadCal();
+      window.Cal.ns.book('modal', { calLink: CAL_LINK, config: { layout: 'month_view' } });
+      // If the booking widget cannot load (blocked or offline), open Cal.com instead.
+      setTimeout(function () { if (!document.querySelector('cal-modal-box')) window.open(a.href, '_blank', 'noopener'); }, 5000);
+    });
+  });
+
+  /* ---------- Multi-step forms ---------- */
+  document.querySelectorAll('form.js-steps').forEach(function (form) {
+    var steps = form.querySelectorAll('.step');
+    var total = steps.length, cur = 0;
+    var actions = form.querySelector('.actions');
+    var submit = actions.querySelector('button[type="submit"]');
+
+    var progress = document.createElement('div');
+    progress.className = 'progress';
+    var list = document.createElement('ol');
+    steps.forEach(function (st, i) {
+      var li = document.createElement('li');
+      li.textContent = st.getAttribute('data-title');
+      list.appendChild(li);
+    });
+    var count = document.createElement('p');
+    count.className = 'progress-count';
+    count.setAttribute('aria-live', 'polite');
+    progress.appendChild(count);
+    progress.appendChild(list);
+    form.insertBefore(progress, steps[0]);
+
+    var back = document.createElement('button');
+    back.type = 'button'; back.className = 'btn btn-line'; back.textContent = 'Back';
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'btn btn-cta'; next.textContent = 'Continue';
+    actions.insertBefore(back, submit);
+    actions.insertBefore(next, submit);
+
+    function chipError(group, msg) {
+      var err = group.parentNode.querySelector('.chip-err');
+      if (!msg) { if (err) err.remove(); return; }
+      if (!err) { err = document.createElement('p'); err.className = 'chip-err'; err.setAttribute('role', 'alert'); group.parentNode.appendChild(err); }
+      err.textContent = msg;
+    }
+    form.querySelectorAll('.chips[data-required]').forEach(function (g) {
+      g.addEventListener('change', function () { chipError(g, ''); });
+    });
+
+    function valid(i) {
+      var ok = true;
+      steps[i].querySelectorAll('.chips[data-required]').forEach(function (g) {
+        if (!g.querySelector('input:checked')) { chipError(g, g.getAttribute('data-required')); if (ok) g.querySelector('input').focus(); ok = false; }
+      });
+      if (!ok) return false;
+      var fields = steps[i].querySelectorAll('input, select, textarea');
+      for (var k = 0; k < fields.length; k++) {
+        if (!fields[k].checkValidity()) { fields[k].reportValidity(); return false; }
+      }
+      return true;
+    }
+
+    function go(i, focus) {
+      cur = i;
+      steps.forEach(function (st, k) { st.hidden = k !== i; });
+      Array.prototype.forEach.call(list.children, function (li, k) {
+        li.className = k < i ? 'done' : k === i ? 'current' : '';
+        if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      count.textContent = 'Step ' + (i + 1) + ' of ' + total + ': ' + steps[i].getAttribute('data-title');
+      progress.style.setProperty('--p', (i + 1) / total);
+      back.hidden = i === 0;
+      next.hidden = i === total - 1;
+      submit.hidden = i !== total - 1;
+      if (focus) {
+        var top = form.getBoundingClientRect().top;
+        if (top < 80) window.scrollBy({ top: top - 100, behavior: reduced ? 'auto' : 'smooth' });
+        var first = steps[i].querySelector('input:not([type="hidden"]), textarea, select');
+        if (first) first.focus({ preventScroll: true });
+      }
+    }
+    next.addEventListener('click', function () { if (valid(cur)) go(cur + 1, true); });
+    back.addEventListener('click', function () { go(cur - 1, true); });
+    // Enter moves forward instead of submitting early.
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON' && cur < total - 1) {
+        e.preventDefault(); if (valid(cur)) go(cur + 1, true);
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      if (cur < total - 1 || !valid(cur)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    });
+    go(0, false);
+  });
+
   /* ---------- Forms → Formspree ---------- */
   document.querySelectorAll('form.js-form').forEach(function (form) {
     var status = form.querySelector('.form-status');
@@ -124,7 +256,10 @@
       button.textContent = 'Sending…';
       status.className = 'form-status';
       status.textContent = '';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      // Multiple choices (checkbox chips) are sent as one comma-separated value.
+      var data = new FormData(form), body = new FormData();
+      data.forEach(function (v, k) { if (!body.has(k)) body.append(k, data.getAll(k).join(', ')); });
+      fetch(form.action, { method: 'POST', body: body, headers: { Accept: 'application/json' } })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
         })

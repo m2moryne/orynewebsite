@@ -95,6 +95,10 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
 </head>`
 }
 
+const CAL = 'https://cal.com/oryne-org-osepsz/30min'
+// Opens the Cal.com booking pop-up (site.js); falls back to a new tab without JavaScript.
+const bookBtn = (cls = 'btn-line', label = 'Book a 30-minute call') => `<a class="btn ${cls}" href="${CAL}" target="_blank" rel="noopener" data-cal>${label}</a>`
+
 const header = (active) => `
 <body class="tone-white">
   <a class="skip" href="#main">Skip to content</a>
@@ -104,7 +108,7 @@ const header = (active) => `
       <nav class="nav-links" aria-label="Primary">
 ${nav.map((l) => `        <a href="${l.href}"${l.key === active ? ' aria-current="page"' : ''}>${l.label}</a>`).join('\n')}
       </nav>
-      <a class="btn btn-cta btn-sm nav-cta" href="/contact">Get a quote</a>
+      <div class="nav-cta">${bookBtn('btn-line btn-sm', 'Book a call')}<a class="btn btn-cta btn-sm" href="/contact">Get a quote</a></div>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="i-open">Menu</span><span class="i-close">Close</span></button>
     </div>
   </header>
@@ -117,8 +121,13 @@ ${nav.map((l) => `        <li><a href="${l.href}"${l.key === active ? ' aria-cur
     </nav>
     <div class="actions">
       <a class="btn btn-cta" href="/contact">Get a quote</a>
+      ${bookBtn('btn-line', 'Book a call')}
       <a class="btn btn-line" href="mailto:${EMAIL}">${EMAIL}</a>
     </div>
+  </div>
+  <div class="mobile-bar" aria-label="Quick actions">
+    <a class="btn btn-cta" href="/contact">Get a quote</a>
+    ${bookBtn('btn-line', 'Book a call')}
   </div>
   <main id="main">`
 
@@ -257,8 +266,6 @@ const faq = `
 ${faqItems.map(([q, a]) => `          <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
         </div>`
 
-const CAL = 'https://cal.com/oryne-org-osepsz/30min'
-const bookBtn = (cls = 'btn-line', label = 'Book a 30-minute call') => `<a class="btn ${cls}" href="${CAL}" target="_blank" rel="noopener">${label}</a>`
 // Compact founder card used beside forms.
 const callCard = () => `
           <div class="call-card mt-5">
@@ -659,35 +666,42 @@ ${pageHero('Tell us about your project.', 'Share a few details and we will get b
           <div id="panel-quote" role="tabpanel" aria-labelledby="tab-quote">
             <h2 id="form-title" class="h3">Request a free quote</h2>
             <p class="small mt-1">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-            <form class="form mt-4 js-form" action="https://formspree.io/f/xeagywel" method="POST" data-success="Thank you. Your quote request is on its way. We will reply by email to set up a free discovery call.">
-              <input type="hidden" name="_subject" value="New quote request from oryne.org" />
-              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <div class="two">
-                <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required /></div>
-                <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-              </div>
-              <div class="two">
-                <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
-                <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
-              </div>
-              <div class="two">
-                <div class="field"><label for="topic">What do you need? <span class="req" aria-hidden="true">*</span></label>
-                  <select id="topic" name="topic" required>
-                    <option value="" selected disabled>Choose one</option>
-  ${services.map((s) => `                  <option>${s.t}</option>`).join('\n')}
-                    <option>Consulting</option><option>Partnership</option><option>Something else</option>
-                  </select>
+            <form class="form mt-4 js-form js-steps" action="https://formspree.io/f/xeagywel" method="POST" data-success="Thank you. Your quote request is on its way. We will reply by email to set up a free discovery call.">
+              ${hidden('New quote request from oryne.org')}
+              <fieldset class="step" data-title="Your project">
+                <legend class="sr-only">Your project</legend>
+                <div class="field"><span class="label" id="topic-label">What do you need? ${req} <span class="hint">Choose all that apply</span></span>
+                  <div class="chips" role="group" aria-labelledby="topic-label" data-required="Choose at least one option.">
+${[...services.map((s) => s.t), 'Consulting', 'Something else'].map((t, i) => `                    <label class="chip"><input type="checkbox" name="topic" value="${t}" /><span>${t}</span></label>`).join(String.fromCharCode(10))}
+                  </div>
                 </div>
-                <div class="field"><label for="budget">Estimated budget</label>
-                  <select id="budget" name="budget">
-                    <option>Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>$20,000+</option>
-                  </select>
+                <div class="field"><label for="message">Project details ${req}</label><textarea id="message" name="message" placeholder="What are you building, who is it for, and what should it do?" required></textarea></div>
+              </fieldset>
+              <fieldset class="step" data-title="Budget and timeline">
+                <legend class="sr-only">Budget and timeline</legend>
+                <div class="field"><span class="label" id="budget-label">Estimated budget</span>
+                  <div class="chips" role="radiogroup" aria-labelledby="budget-label">
+${['Not sure yet', 'Under $1,000', '$1,000 – $5,000', '$5,000 – $20,000', '$20,000+'].map((t, i) => `                    <label class="chip"><input type="radio" name="budget" value="${t}"${i === 0 ? ' checked' : ''} /><span>${t}</span></label>`).join(String.fromCharCode(10))}
+                  </div>
                 </div>
-              </div>
-              <div class="field"><label for="message">Project details <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
-              <div class="actions mt-2"><button class="btn btn-cta" type="submit">Send request</button></div>
-              <p class="form-status" role="status" aria-live="polite"></p>
-              <p class="small">By sending this form you agree to our <a class="link" href="/privacy">Privacy Policy</a>.</p>
+                <div class="field"><span class="label" id="when-label">When do you need it?</span>
+                  <div class="chips" role="radiogroup" aria-labelledby="when-label">
+${['As soon as possible', 'Within 1 to 3 months', 'Within 3 to 6 months', 'Flexible'].map((t, i) => `                    <label class="chip"><input type="radio" name="timeline" value="${t}"${i === 3 ? ' checked' : ''} /><span>${t}</span></label>`).join(String.fromCharCode(10))}
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="step" data-title="Your details">
+                <legend class="sr-only">Your details</legend>
+                <div class="two">
+                  <div class="field"><label for="name">Full name ${req}</label><input id="name" name="name" autocomplete="name" required /></div>
+                  <div class="field"><label for="email">Email ${req}</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+                </div>
+                <div class="two">
+                  <div class="field"><label for="company">Company or organisation</label><input id="company" name="company" autocomplete="organization" /></div>
+                  <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+                </div>
+              </fieldset>
+              ${formFoot('Send request')}
             </form>
           </div>
           <div id="panel-enquiry" role="tabpanel" aria-labelledby="tab-enquiry" hidden>
