@@ -30,6 +30,7 @@ const ORG = {
   identifier: { '@type': 'PropertyValue', propertyID: 'Kenya company number', value: COMPANY_NO },
   address: { '@type': 'PostalAddress', addressCountry: 'KE' },
   foundingDate: '2026-11-09',
+  founder: { '@type': 'Person', '@id': `${SITE}/about#deon-orina`, name: 'Deon Orina', jobTitle: 'Founder and CEO', image: `${SITE}/assets/img/deon-orina.jpeg`, alumniOf: 'Egerton University', sameAs: ['https://www.linkedin.com/in/deonorinahq', 'https://x.com/_deongideon'] },
   alternateName: ['Oryne Northbridge', 'Oryne Northbridge Network'],
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/assets/brand/oryne-logo-512.png`, width: 512, height: 512 },
@@ -256,12 +257,25 @@ const faq = `
 ${faqItems.map(([q, a]) => `          <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
         </div>`
 
+const CAL = 'https://cal.com/oryne-org-osepsz/30min'
+const bookBtn = (cls = 'btn-line', label = 'Book a 30-minute call') => `<a class="btn ${cls}" href="${CAL}" target="_blank" rel="noopener">${label}</a>`
+// Compact founder card used beside forms.
+const callCard = () => `
+          <div class="call-card mt-5">
+            <img src="/assets/img/deon-orina.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="72" height="72" loading="lazy" />
+            <div>
+              <h3>Prefer to talk?</h3>
+              <p>Book a free 30-minute call with Deon Orina, our founder.</p>
+              ${bookBtn('btn-cta btn-sm', 'Book a call')}
+            </div>
+          </div>`
+
 const closing = (title) => `
     <section class="closing tone-navy" aria-labelledby="closing-title">
       <div class="container">
         <h2 id="closing-title" class="display mw-16 reveal">${title}</h2>
         <div class="reveal"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></div>
-        <div class="actions mt-5 reveal"><a class="btn btn-cta" href="/contact">Get a free quote</a><a class="btn btn-line" href="/what-we-do">See services</a></div>
+        <div class="actions mt-5 reveal"><a class="btn btn-cta" href="/contact">Get a free quote</a>${bookBtn()}</div>
       </div>
     </section>`
 
@@ -565,6 +579,19 @@ ${pageHero('A technology company that stands behind its work.', `Oryne is the tr
       </div>
     </section>
 
+    <section class="section tone-white" aria-labelledby="lead-title" style="padding-top:0">
+      <div class="container leader">
+        <figure class="leader-photo reveal"><img src="/assets/img/deon-orina.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="800" height="1145" loading="lazy" /></figure>
+        <div class="reveal">
+          <h2 id="lead-title" class="h2">Led by Deon Orina.</h2>
+          <p class="lede mt-2">Founder and CEO</p>
+          <p class="body mt-4 mw-prose">Deon is an engineer and two-time founder. He holds a degree in Computer Science from Egerton University and has spent years working across machine learning and distributed systems.</p>
+          <p class="body mt-3 mw-prose">He also founded <a class="link" href="https://ardena.co.ke" rel="noopener">Ardena</a>, Oryne&rsquo;s sister company, an online car rental platform in Kenya. Oryne builds and maintains its website and apps.</p>
+          <div class="actions mt-5">${bookBtn('btn-cta')}<a class="btn btn-line" href="https://www.linkedin.com/in/deonorinahq" rel="noopener" target="_blank">LinkedIn</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section tone-plum" aria-labelledby="mandate-title">
       <div class="container cols">
         <div class="aside"><h2 id="mandate-title" class="h2">Our mandate</h2></div>
@@ -610,7 +637,8 @@ page('contact.html', {
   priority: '0.8',
   schema: [{ '@type': 'ContactPage', '@id': `${SITE}/contact#contact`, url: `${SITE}/contact`, about: { '@id': `${SITE}/#organization` } }],
 }, 'contact', `
-${pageHero('Tell us about your project.', 'Share a few details and we will get back to you to set up a free discovery call. No commitment.')}
+${pageHero('Tell us about your project.', 'Share a few details and we will get back to you to set up a free discovery call. No commitment.',
+  `<a class="btn btn-cta" href="#form-title">Request a quote</a>${bookBtn()}`)}
 
     <section class="section tone-navy" aria-labelledby="form-title">
       <div class="container cols">
@@ -621,7 +649,7 @@ ${pageHero('Tell us about your project.', 'Share a few details and we will get b
             <li><h3>Free discovery call</h3><p>A short call about your goals, timeline and budget.</p></li>
             <li><h3>Proposal and fixed quote</h3><p>A written scope, timeline and price. No obligation.</p></li>
           </ol>
-          <p class="body mt-4">Or email <a class="link" href="mailto:${EMAIL}">${EMAIL}</a></p>
+          <p class="body mt-4">Or email <a class="link" href="mailto:${EMAIL}">${EMAIL}</a></p>${callCard()}
         </div>
         <div class="form-card">
           <div class="tabs" role="tablist" aria-label="Type of message">
@@ -717,7 +745,7 @@ page('consulting.html', {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Consulting services', itemListElement: consult.map(([t, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t, description: d } })) } }],
 }, 'consulting', `
 ${pageHero('Technology advice from people who build.', 'Independent consulting for leadership teams, investors and public bodies. We build and run software ourselves, so our advice is practical, costed and deliverable.',
-  `<a class="btn btn-cta" href="#consult-form">Book a consultation</a><a class="btn btn-line" href="#engagements">How we engage</a>`)}
+  `<a class="btn btn-cta" href="#consult-form">Book a consultation</a>${bookBtn()}`)}
 
     <section class="section tone-white" aria-labelledby="areas-title" style="padding-top:0">
       <div class="container cols">
@@ -762,7 +790,7 @@ ${consult.map(([t, d]) => `          <li><div class="row"><h3>${t}</h3><p>${d}</
             <li><h3>Free first conversation</h3><p>Thirty to sixty minutes to understand the question.</p></li>
             <li><h3>Written proposal</h3><p>Scope, approach, timeline and a fixed fee.</p></li>
             <li><h3>Work begins</h3><p>Assessment, retainer or fractional CTO, as agreed.</p></li>
-          </ol>
+          </ol>${callCard()}
         </div>
         <div class="form-card">
           <h2 id="consult-title" class="h3">Consultation request</h2>
