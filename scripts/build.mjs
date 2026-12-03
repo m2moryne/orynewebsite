@@ -30,7 +30,7 @@ const ORG = {
   identifier: { '@type': 'PropertyValue', propertyID: 'Kenya company number', value: COMPANY_NO },
   address: { '@type': 'PostalAddress', addressCountry: 'KE' },
   foundingDate: '2026-11-09',
-  founder: { '@type': 'Person', '@id': `${SITE}/about#deon-orina`, name: 'Deon Orina', jobTitle: 'Founder and CEO', image: `${SITE}/assets/img/deon-orina.jpeg`, alumniOf: 'Egerton University', sameAs: ['https://www.linkedin.com/in/deonorinahq', 'https://x.com/_deongideon'] },
+  founder: { '@type': 'Person', '@id': `${SITE}/about#deon-orina`, name: 'Deon Orina', jobTitle: 'Founder and CEO', image: `${SITE}/assets/img/deon-orina-founder.jpeg`, alumniOf: 'Egerton University', sameAs: ['https://www.linkedin.com/in/deonorinahq', 'https://x.com/_deongideon'] },
   alternateName: ['Oryne Northbridge', 'Oryne Northbridge Network'],
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/assets/brand/oryne-logo-512.png`, width: 512, height: 512 },
@@ -269,7 +269,7 @@ ${faqItems.map(([q, a]) => `          <details><summary>${q}</summary><p>${a}</p
 // Compact founder card used beside forms.
 const callCard = () => `
           <div class="call-card mt-5">
-            <img src="/assets/img/deon-orina.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="72" height="72" loading="lazy" />
+            <img src="/assets/img/deon-orina-founder.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="72" height="72" loading="lazy" />
             <div>
               <h3>Prefer to talk?</h3>
               <p>Book a free 30-minute call with Deon Orina, our founder.</p>
@@ -588,7 +588,7 @@ ${pageHero('A technology company that stands behind its work.', `Oryne is the tr
 
     <section class="section tone-white" aria-labelledby="lead-title" style="padding-top:0">
       <div class="container leader">
-        <figure class="leader-photo reveal"><img src="/assets/img/deon-orina.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="800" height="1145" loading="lazy" /></figure>
+        <figure class="leader-photo reveal"><img src="/assets/img/deon-orina-founder.jpeg" alt="Deon Orina, Founder and CEO of Oryne" width="800" height="1145" loading="lazy" /></figure>
         <div class="reveal">
           <h2 id="lead-title" class="h2">Led by Deon Orina.</h2>
           <p class="lede mt-2">Founder and CEO</p>
