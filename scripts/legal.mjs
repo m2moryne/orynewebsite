@@ -13,7 +13,7 @@ export const legalDocs = [
   {
     file: 'terms-of-business.html', path: '/terms-of-business', short: 'Terms of Business',
     title: 'Terms of Business',
-    metaTitle: 'Terms of Business — Standard terms for client projects | Oryne',
+    metaTitle: 'Terms of Business: Standard Terms for Client Projects | Oryne',
     description: 'The standard terms on which Oryne provides software development, AI, payment integration, automation and consulting services to clients.',
     summary: 'The standard terms that apply to every project, retainer and consulting engagement we take on.',
     intro: `These Terms of Business apply to all services provided by ${who} (&ldquo;Oryne&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) to a client (&ldquo;you&rdquo;). They form a contract together with the proposal, statement of work or order form you accept (each a &ldquo;Statement of Work&rdquo;). If a Statement of Work conflicts with these terms, the Statement of Work prevails for that engagement only.`,

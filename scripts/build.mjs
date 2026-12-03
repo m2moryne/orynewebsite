@@ -345,7 +345,7 @@ const formFoot = (label) => `<div class="actions mt-2"><button class="btn btn-ct
 
 /* ---------------- Home ---------------- */
 page('index.html', {
-  title: 'Oryne — Software Development, AI & Payment Integration Company',
+  title: 'Oryne | Software Development, AI & Payment Integration Company',
   description: 'Oryne builds websites, web and mobile apps, AI solutions, e-commerce platforms, business automation and payment integrations for businesses, government and enterprise. Free consultation and fixed quotes.',
   path: '/',
   priority: '1.0',
@@ -456,7 +456,7 @@ ${closing('Have a project in mind?')}
 
 /* ---------------- Services ---------------- */
 page('what-we-do.html', {
-  title: 'Services — Software Development, AI, E-commerce & Payment Integration | Oryne',
+  title: 'Software Development, AI, E-commerce & Payment Integration Services | Oryne',
   description: 'Software development, AI solutions, e-commerce, business automation, payment integration, merchant services, technology consultancy and product licensing, delivered by one senior team with fixed quotes.',
   path: '/what-we-do',
   crumb: 'Services',
@@ -503,7 +503,7 @@ ${closing('Not sure what you need? Ask us.')}
 
 /* ---------------- Ventures ---------------- */
 page('ventures.html', {
-  title: 'Ventures — Platforms built and run by Oryne, including Oryne Pay',
+  title: 'Ventures: Platforms Built and Run by Oryne, Including Oryne Pay',
   description: 'The digital products and platforms Oryne develops, operates and licenses, starting with Oryne Pay: wallets for AI agents with spending limits enforced on Stellar.',
   path: '/ventures',
   crumb: 'Ventures',
@@ -568,7 +568,7 @@ ${closing('Want to license or partner?')}
 
 /* ---------------- About ---------------- */
 page('about.html', {
-  title: 'About Oryne — Oryne Northbridge Network Limited',
+  title: 'About Oryne | Oryne Northbridge Network Limited',
   description: `Oryne is the trading name of ${COMPANY}, a technology company that develops, operates and licenses digital platforms and delivers software, AI, payments and consultancy.`,
   path: '/about',
   crumb: 'About',
@@ -637,7 +637,7 @@ ${closing('Let&rsquo;s work together.')}
 
 /* ---------------- Contact ---------------- */
 page('contact.html', {
-  title: 'Contact Oryne — Request a Free Quote or Consultation',
+  title: 'Contact Oryne | Request a Free Quote or Consultation',
   description: 'Tell Oryne about your software, AI, payments or consulting project. Free discovery call and a fixed-price proposal.',
   path: '/contact',
   crumb: 'Contact',
@@ -733,7 +733,7 @@ ${['As soon as possible', 'Within 1 to 3 months', 'Within 3 to 6 months', 'Flexi
 `)
 
 /* ---------------- 404 ---------------- */
-page('404.html', { title: 'Page not found — Oryne', description: 'This page does not exist.', path: '/404' }, '', `
+page('404.html', { title: 'Page not found | Oryne', description: 'This page does not exist.', path: '/404' }, '', `
 ${pageHero('We couldn&rsquo;t find that page.', 'Looking for the AI agent wallets? Oryne Pay now lives at pay.oryne.org.',
   `<a class="btn btn-cta" href="/">Back home</a><a class="btn btn-line" href="${PAY}">Go to Oryne Pay</a>`)}
 `)
@@ -750,7 +750,7 @@ const consult = [
   ['Digital transformation', 'Moving paper and spreadsheet processes onto reliable systems, with training and change support for your staff.'],
 ]
 page('consulting.html', {
-  title: 'Technology Consulting — Strategy, AI, Payments & Fractional CTO | Oryne',
+  title: 'Technology Consulting: Strategy, AI, Payments & Fractional CTO | Oryne',
   description: 'Independent technology consulting from Oryne: digital strategy, AI readiness, payments and fintech advisory, architecture and security reviews, due diligence, procurement support and fractional CTO services.',
   path: '/consulting',
   crumb: 'Consulting',
@@ -877,7 +877,7 @@ ${doc.sections.map(([h, body], n) => `          <section id="${slug(h)}"><h2>${n
 }
 
 page('legal.html', {
-  title: 'Legal — Terms, Policies and Agreements | Oryne',
+  title: 'Legal: Terms, Policies and Agreements | Oryne',
   description: 'Oryne’s terms of business, privacy policy, website terms, data processing terms, service levels, anti-bribery and ethics policy and responsible AI policy.',
   path: '/legal', crumb: 'Legal', priority: '0.5',
 }, '', `
